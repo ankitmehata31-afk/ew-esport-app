@@ -82,10 +82,10 @@
     nav { position: fixed; bottom: 0; left: 0; right: 0; z-index: 20; display: grid; grid-template-columns: repeat(5, 1fr); background: #0d0d14; border-top: 1px solid var(--line); }
     nav button { border-radius: 0; background: transparent; color: var(--muted); padding: 10px 4px; font-size: 11px; }
     nav button.active { color: #fff; border-top: 2px solid var(--red); background: #170c12; }
-    .hidden { display: none; }
     .toast { position: fixed; top: 66px; left: 50%; transform: translateX(-50%); background: #1d1d2b; border: 1px solid var(--red); color: #fff; padding: 10px 14px; border-radius: 10px; font-size: 13px; z-index: 70; }
     .modal-backdrop { position: fixed; inset: 0; background: rgba(0,0,0,0.75); z-index: 60; display: flex; align-items: flex-end; justify-content: center; padding: 12px; }
     .modal-card { width: 100%; max-width: 540px; background: var(--panel); border: 1px solid var(--line); border-radius: 16px; padding: 16px; max-height: 86vh; overflow: auto; }
+    .hidden { display: none !important; }
   </style>
 </head>
 <body>
@@ -352,7 +352,10 @@
     }
     function openWalletModal(mode = "add") {
       const phone = getPhone(), db = loadDb();
-      if (!phone || !db.users[phone]) return toast("पहले Login या Demo User चुनें");
+      if (!phone || !db.users[phone]) {
+        closeWalletModal();
+        return toast("पहले Login या Demo User चुनें");
+      }
       document.getElementById("modalBal").textContent = "₹" + db.users[phone].balance;
       switchModalTab(mode);
       document.getElementById("walletModal").classList.remove("hidden");
@@ -548,7 +551,7 @@
       document.getElementById("btnLogout").classList.toggle("hidden", !loggedIn);
       document.getElementById("hdrWalletBtn").classList.toggle("hidden", !loggedIn);
       document.getElementById("hdrGuest").classList.toggle("hidden", loggedIn);
-      if (!loggedIn) return;
+      if (!loggedIn) { closeWalletModal(); return; }
 
       const u = db.users[phone];
       document.getElementById("hdrWalletText").textContent = "₹" + u.balance;
@@ -563,9 +566,8 @@
       document.getElementById("modalAddGrid").innerHTML = ADD_AMOUNTS.map(a => `<button type="button" class="amt-btn ${selectedAdd === a ? "active" : ""}" onclick="selectedAdd=${a};renderApp()">₹${a}</button>`).join("");
       document.getElementById("wdAmtGrid").innerHTML = WD_AMOUNTS.map(a => `<button type="button" class="amt-btn ${selectedWd === a ? "active" : ""}" onclick="selectedWd=${a};renderApp()">₹${a}</button>`).join("");
       document.getElementById("modeBar").innerHTML = MODES.map(m => `<button type="button" class="mode-btn ${activeMode === m ? "active" : ""}" onclick="activeMode=activeMode==='${m}'?'ALL':'${m}';renderApp()">${m}</button>`).join("");
-
       const list = sideBySide || activeMode === "ALL" ? db.matches : db.matches.filter(m => m.mode === activeMode);
-      const cards = list.map(m => `
+      const cards = list.map(m => ` 
         <div class="card">
           <div class="thumb">
             <img src="./logo.png" alt="${m.title}" onerror="this.style.display='none';this.nextElementSibling.style.display='block';" />
@@ -595,6 +597,7 @@
       renderAdmin();
     }
     setInterval(() => { if (getPhone()) renderApp(); }, 1000);
+    document.getElementById("walletModal").classList.add("hidden");
     switchAuth("signup"); renderApp();
   </script>
 </body>
