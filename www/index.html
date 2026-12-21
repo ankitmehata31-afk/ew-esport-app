@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#09090d">
+  <title>EW ESPORT</title>
+  <style>
+    :root{--bg:#09090d;--panel:#14141c;--panel2:#1b1b25;--red:#ff334f;--muted:#a6a6b3;--line:#292936;--white:#f7f7fb}
+    *{box-sizing:border-box} body{margin:0;background:radial-gradient(circle at 85% 0%,#32101b 0,transparent 35%),var(--bg);color:var(--white);font:15px system-ui,-apple-system,Segoe UI,sans-serif}
+    header{padding:20px 18px 14px;position:sticky;top:0;background:#09090deF;backdrop-filter:blur(12px);z-index:5;border-bottom:1px solid var(--line)}
+    .brand{font-weight:950;font-size:25px;letter-spacing:1.5px}.brand span{color:var(--red)} .sub{color:var(--muted);font-size:12px;margin-top:2px}
+    main{max-width:760px;margin:auto;padding:16px 14px 90px}.hero{background:linear-gradient(130deg,#35101b,#17131c 60%,#24101a);border:1px solid #642333;border-radius:20px;padding:20px;margin-bottom:16px}
+    .eyebrow{color:#ff8797;font-size:11px;font-weight:800;letter-spacing:2px}.hero h1{font-size:27px;line-height:1.12;margin:8px 0}.hero p{color:#d3c5ca;margin:0 0 15px}
+    button{border:0;border-radius:12px;padding:12px 15px;background:var(--red);color:white;font-weight:800;font-size:14px;cursor:pointer}button.secondary{background:#292936;color:#eee;border:1px solid #3a3a49}button:disabled{opacity:.45;cursor:not-allowed}
+    .section-head{display:flex;justify-content:space-between;align-items:center;margin:20px 2px 10px}.section-head h2{font-size:18px;margin:0}.muted{color:var(--muted);font-size:12px}
+    .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px}
+    .game{font-size:11px;color:#ff8797;font-weight:800;letter-spacing:1px}.card h3{margin:6px 0;font-size:16px}.meta{color:var(--muted);font-size:12px;line-height:1.6}.card button{width:100%;margin-top:12px}
+    .wallet{display:flex;justify-content:space-between;align-items:center;background:var(--panel);border:1px solid var(--line);padding:15px;border-radius:16px}.points{font-size:25px;font-weight:900;color:#ff6176}
+    .tabs{position:fixed;bottom:0;left:0;right:0;display:flex;justify-content:space-around;background:#111119f5;border-top:1px solid var(--line);padding:9px 5px max(9px,env(safe-area-inset-bottom));z-index:10}
+    .tabs button{background:transparent;color:var(--muted);padding:8px 10px;font-size:12px}.tabs button.active{color:#ff6176}
+    .panel{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px;margin:12px 0}.field{width:100%;background:#0d0d13;border:1px solid #343442;color:white;padding:13px;border-radius:10px;margin:7px 0 12px;font:inherit}
+    .notice{font-size:12px;color:#c5c5d0;background:#201b23;border:1px solid #47303a;border-radius:12px;padding:12px;line-height:1.5}
+    .row{display:flex;justify-content:space-between;gap:10px;padding:11px 0;border-bottom:1px solid var(--line)}.row:last-child{border:0}
+    .hidden{display:none!important}.empty{color:var(--muted);text-align:center;padding:25px 8px}.pill{display:inline-block;background:#2a1820;color:#ff91a0;padding:4px 8px;border-radius:20px;font-size:10px;font-weight:800}
+    @media(max-width:420px){.grid{grid-template-columns:1fr}.hero h1{font-size:24px}}
+  </style>
+</head>
+<body>
+<header><div class="brand">EW <span>ESPORT</span></div><div class="sub">FREE FIRE COMMUNITY TOURNAMENTS</div></header>
+<main>
+  <section id="home">
+    <div class="hero">
+      <div class="eyebrow">WELCOME TO THE ARENA</div>
+      <h1>PLAY SMART.<br>RISE TO THE TOP.</h1>
+      <p>Find community matches, join a squad and track your tournament activity.</p>
+      <button onclick="showPage('tournaments')">Explore tournaments</button>
+    </div>
+    <div class="section-head"><h2>Your player card</h2><span class="pill">COMMUNITY</span></div>
+    <div class="wallet"><div><div class="muted">EW points · demo only</div><div class="points" id="homePoints">100 PTS</div></div><div>🎮</div></div>
+    <div class="section-head"><h2>Game modes</h2><span class="muted">Choose your arena</span></div>
+    <div class="grid">
+      <div class="card"><div class="game">BATTLE ROYALE</div><h3>Bermuda</h3><div class="meta">Squad matches · Community rooms</div></div>
+      <div class="card"><div class="game">1 VS 1</div><h3>Lone Wolf</h3><div class="meta">One-on-one skill matches</div></div>
+      <div class="card"><div class="game">TEAM FIGHT</div><h3>Clash Squad</h3><div class="meta">Fast team-based matches</div></div>
+      <div class="card"><div class="game">COMMUNITY</div><h3>Custom Room</h3><div class="meta">Room details shared by host</div></div>
+    </div>
+  </section>
+
+  <section id="tournaments" class="hidden">
+    <div class="section-head"><h2>Available tournaments</h2><span class="muted">Sample events</span></div>
+    <div id="tournamentList" class="grid"></div>
+    <div class="notice" style="margin-top:14px">These are sample community listings. Match times, room IDs and rules must be confirmed by the organizer. No paid entry or cash prizes are enabled in this starter app.</div>
+  </section>
+
+  <section id="walletPage" class="hidden">
+    <div class="section-head"><h2>My points</h2><span class="pill">NON-CASH</span></div>
+    <div class="wallet"><div><div class="muted">Demo points balance</div><div class="points" id="walletPoints">100 PTS</div></div><div style="font-size:26px">✦</div></div>
+    <div class="panel"><h3 style="margin-top:0">Points information</h3><p class="meta">Points are only an in-app demo counter. They have no monetary value and cannot be purchased, transferred, redeemed or withdrawn.</p></div>
+    <div class="section-head"><h2>Activity</h2></div><div id="activity" class="panel"></div>
+  </section>
+
+  <section id="profile" class="hidden">
+    <div class="section-head"><h2>Player profile</h2></div>
+    <div class="panel">
+      <label class="muted" for="playerName">Player name</label><input class="field" id="playerName" maxlength="24" placeholder="Enter your player name">
+      <label class="muted" for="ffId">Free Fire Player UID</label><input class="field" id="ffId" inputmode="numeric" maxlength="20" placeholder="Enter your game UID">
+      <button onclick="saveProfile()">Save profile</button>
+    </div>
+    <div class="panel"><h3 style="margin-top:0">Account & safety</h3><p class="meta">This starter version stores demo profile data on this device. Real phone-number OTP login, secure accounts and organizer permissions require a trusted backend before public release.</p></div>
+  </section>
+</main>
+<nav class="tabs">
+  <button id="tab-home" class="active" onclick="showPage('home')">⌂<br>Home</button>
+  <button id="tab-tournaments" onclick="showPage('tournaments')">♜<br>Matches</button>
+  <button id="tab-walletPage" onclick="showPage('walletPage')">✦<br>Points</button>
+  <button id="tab-profile" onclick="showPage('profile')">◉<br>Profile</button>
+</nav>
+<script>
+const events = [
+ {id:1,mode:"Lone Wolf",map:"Iron Cage",date:"Community schedule",players:"1 vs 1",status:"Open"},
+ {id:2,mode:"Battle Royale",map:"Bermuda",date:"Community schedule",players:"Squad",status:"Open"},
+ {id:3,mode:"Clash Squad",map:"Random map",date:"Community schedule",players:"4 vs 4",status:"Open"},
+ {id:4,mode:"Battle Royale",map:"Bermuda",date:"Community schedule",players:"Solo",status:"Open"}
+];
+let joined = JSON.parse(localStorage.getItem("ewJoined") || "[]");
+let activity = JSON.parse(localStorage.getItem("ewActivity") || "[]");
+let profile = JSON.parse(localStorage.getItem("ewProfile") || '{"name":"","uid":""}');
+const points = 100;
+function showPage(id){
+ document.querySelectorAll("main section").forEach(s=>s.classList.add("hidden"));
+ document.getElementById(id).classList.remove("hidden");
+ document.querySelectorAll(".tabs button").forEach(b=>b.classList.remove("active"));
+ document.getElementById("tab-"+id).classList.add("active");
+ if(id==="tournaments") renderEvents();
+ if(id==="walletPage") renderActivity();
+}
+function renderEvents(){
+ const host=document.getElementById("tournamentList");
+ host.innerHTML=events.map(e=>`<article class="card"><div class="game">${e.mode.toUpperCase()}</div><h3>${e.map}</h3><div class="meta">${e.players}<br>${e.date}<br><span class="pill">${e.status}</span></div><button ${joined.includes(e.id)?"disabled":""} onclick="joinEvent(${e.id})">${joined.includes(e.id)?"Joined":"Join free match"}</button></article>`).join("");
+}
+function joinEvent(id){
+ const e=events.find(x=>x.id===id); if(!e||joined.includes(id))return;
+ joined.push(id); localStorage.setItem("ewJoined",JSON.stringify(joined));
+ activity.unshift({label:"Joined "+e.mode+" · "+e.map,when:new Date().toLocaleDateString()});
+ localStorage.setItem("ewActivity",JSON.stringify(activity)); renderEvents();
+}
+function renderActivity(){
+ document.getElementById("activity").innerHTML=activity.length?activity.map(a=>`<div class="row"><span>${escapeHtml(a.label)}</span><span class="muted">${escapeHtml(a.when)}</span></div>`).join(""):'<div class="empty">No activity yet. Join a free community match to get started.</div>';
+}
+function saveProfile(){
+ profile={name:document.getElementById("playerName").value.trim(),uid:document.getElementById("ffId").value.trim()};
+ localStorage.setItem("ewProfile",JSON.stringify(profile)); alert("Demo profile saved on this device.");
+}
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+document.getElementById("playerName").value=profile.name;
+document.getElementById("ffId").value=profile.uid;
+document.getElementById("homePoints").textContent=points+" PTS";
+document.getElementById("walletPoints").textContent=points+" PTS";
+renderEvents();
+</script>
+</body>
+</html>
