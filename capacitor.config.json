@@ -1,0 +1,8 @@
+{
+  "appId": "com.ewesport.app",
+  "appName": "EW ESPORT",
+  "webDir": "www",
+  "server": {
+    "androidScheme": "https"
+  }
+}
