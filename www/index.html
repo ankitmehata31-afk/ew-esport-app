@@ -1,123 +1,519 @@
 <!doctype html>
-<html lang="en">
+<html lang="hi">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#09090d">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1" />
+  <meta name="theme-color" content="#09090d" />
   <title>EW ESPORT</title>
   <style>
-    :root{--bg:#09090d;--panel:#14141c;--panel2:#1b1b25;--red:#ff334f;--muted:#a6a6b3;--line:#292936;--white:#f7f7fb}
-    *{box-sizing:border-box} body{margin:0;background:radial-gradient(circle at 85% 0%,#32101b 0,transparent 35%),var(--bg);color:var(--white);font:15px system-ui,-apple-system,Segoe UI,sans-serif}
-    header{padding:20px 18px 14px;position:sticky;top:0;background:#09090deF;backdrop-filter:blur(12px);z-index:5;border-bottom:1px solid var(--line)}
-    .brand{font-weight:950;font-size:25px;letter-spacing:1.5px}.brand span{color:var(--red)} .sub{color:var(--muted);font-size:12px;margin-top:2px}
-    main{max-width:760px;margin:auto;padding:16px 14px 90px}.hero{background:linear-gradient(130deg,#35101b,#17131c 60%,#24101a);border:1px solid #642333;border-radius:20px;padding:20px;margin-bottom:16px}
-    .eyebrow{color:#ff8797;font-size:11px;font-weight:800;letter-spacing:2px}.hero h1{font-size:27px;line-height:1.12;margin:8px 0}.hero p{color:#d3c5ca;margin:0 0 15px}
-    button{border:0;border-radius:12px;padding:12px 15px;background:var(--red);color:white;font-weight:800;font-size:14px;cursor:pointer}button.secondary{background:#292936;color:#eee;border:1px solid #3a3a49}button:disabled{opacity:.45;cursor:not-allowed}
-    .section-head{display:flex;justify-content:space-between;align-items:center;margin:20px 2px 10px}.section-head h2{font-size:18px;margin:0}.muted{color:var(--muted);font-size:12px}
-    .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px}
-    .game{font-size:11px;color:#ff8797;font-weight:800;letter-spacing:1px}.card h3{margin:6px 0;font-size:16px}.meta{color:var(--muted);font-size:12px;line-height:1.6}.card button{width:100%;margin-top:12px}
-    .wallet{display:flex;justify-content:space-between;align-items:center;background:var(--panel);border:1px solid var(--line);padding:15px;border-radius:16px}.points{font-size:25px;font-weight:900;color:#ff6176}
-    .tabs{position:fixed;bottom:0;left:0;right:0;display:flex;justify-content:space-around;background:#111119f5;border-top:1px solid var(--line);padding:9px 5px max(9px,env(safe-area-inset-bottom));z-index:10}
-    .tabs button{background:transparent;color:var(--muted);padding:8px 10px;font-size:12px}.tabs button.active{color:#ff6176}
-    .panel{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px;margin:12px 0}.field{width:100%;background:#0d0d13;border:1px solid #343442;color:white;padding:13px;border-radius:10px;margin:7px 0 12px;font:inherit}
-    .notice{font-size:12px;color:#c5c5d0;background:#201b23;border:1px solid #47303a;border-radius:12px;padding:12px;line-height:1.5}
-    .row{display:flex;justify-content:space-between;gap:10px;padding:11px 0;border-bottom:1px solid var(--line)}.row:last-child{border:0}
-    .hidden{display:none!important}.empty{color:var(--muted);text-align:center;padding:25px 8px}.pill{display:inline-block;background:#2a1820;color:#ff91a0;padding:4px 8px;border-radius:20px;font-size:10px;font-weight:800}
-    @media(max-width:420px){.grid{grid-template-columns:1fr}.hero h1{font-size:24px}}
+    :root {
+      --bg: #09090d; --panel: #14141c; --panel2: #1b1b25;
+      --violet: #7c3aed; --violet2: #5b21b6; --red: #ff3347;
+      --muted: #9b9ab0; --line: #292938; --text: #f7f7fb;
+      --ok: #22c55e; --warn: #f59e0b;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: radial-gradient(circle at 50% 0%, #240910 0%, var(--bg) 55%);
+      color: var(--text); padding-bottom: 84px;
+    }
+    header {
+      position: sticky; top: 0; z-index: 10; display: flex; justify-content: space-between; align-items: center;
+      padding: 12px 16px; background: rgba(9,9,13,0.95); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line);
+    }
+    .brand-wrap { display: flex; align-items: center; gap: 10px; }
+    .logo-img { width: 38px; height: 38px; border-radius: 10px; object-fit: cover; border: 1px solid var(--red); background: #000; }
+    .hero-logo { width: 88px; height: 88px; border-radius: 18px; object-fit: cover; border: 2px solid var(--red); display: block; margin: 0 auto 10px; background: #000; }
+    .brand { font-weight: 900; letter-spacing: 1px; font-size: 18px; }
+    .brand span { color: var(--red); }
+    .chip { font-size: 12px; padding: 6px 10px; border-radius: 999px; background: var(--panel2); border: 1px solid var(--line); color: var(--text); text-decoration: none; }
+    main { max-width: 880px; margin: 0 auto; padding: 14px; }
+    .panel { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 14px; margin-bottom: 12px; }
+    .violet-card {
+      background: linear-gradient(135deg, var(--violet2), var(--violet));
+      border: 1px solid rgba(255,255,255,0.18); border-radius: 14px; padding: 14px; margin-bottom: 12px;
+    }
+    .bal { font-size: 30px; font-weight: 900; margin-top: 2px; }
+    h1, h2, h3 { margin: 0 0 8px; }
+    .muted { color: var(--muted); font-size: 13px; line-height: 1.45; }
+    .row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+    .grid2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    .grid3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+    .grid4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+    @media (max-width: 600px) { .grid2, .grid3, .grid4 { grid-template-columns: 1fr; } }
+    input, select, textarea {
+      width: 100%; padding: 11px 12px; border-radius: 10px; border: 1px solid var(--line);
+      background: var(--panel2); color: var(--text); font-size: 14px; margin-bottom: 8px;
+    }
+    button { border: 0; border-radius: 10px; padding: 10px 14px; font-weight: 800; font-size: 13px; cursor: pointer; background: var(--red); color: #fff; }
+    button.sec { background: var(--panel2); border: 1px solid var(--line); color: var(--text); }
+    button.ok { background: var(--ok); color: #06130a; }
+    button.warn { background: var(--warn); color: #191103; }
+    .amt-btn { padding: 10px; text-align: center; background: rgba(15,15,24,0.75); border: 1px solid rgba(255,255,255,0.2); border-radius: 10px; font-weight: 800; color: #fff; }
+    .amt-btn.active { border-color: #fff; background: #2c1017; }
+    .mode-btn { padding: 10px; border-radius: 10px; border: 1px solid var(--line); background: var(--panel2); color: var(--text); font-weight: 800; }
+    .mode-btn.active { border-color: var(--red); background: #2c1017; }
+    .card { background: var(--panel2); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; display: flex; flex-direction: column; }
+    .thumb { width: 100%; height: 124px; object-fit: cover; background: #0d0d14; }
+    .card-body { padding: 12px; flex: 1; display: flex; flex-direction: column; gap: 6px; }
+    .tag { display: inline-block; font-size: 11px; padding: 3px 8px; border-radius: 999px; background: #2a1219; color: #ff8a95; font-weight: 700; width: fit-content; }
+    .tx { padding: 10px 0; border-bottom: 1px solid var(--line); font-size: 13px; }
+    .tx:last-child { border-bottom: 0; }
+    .tx-top { display: flex; justify-content: space-between; gap: 10px; align-items: center; flex-wrap: wrap; }
+    .pos { color: var(--ok); font-weight: 800; }
+    .neg { color: #ff6b7a; font-weight: 800; }
+    nav { position: fixed; bottom: 0; left: 0; right: 0; z-index: 20; display: grid; grid-template-columns: repeat(5, 1fr); background: #0d0d14; border-top: 1px solid var(--line); }
+    nav button { border-radius: 0; background: transparent; color: var(--muted); padding: 10px 4px; font-size: 11px; }
+    nav button.active { color: #fff; border-top: 2px solid var(--red); background: #170c12; }
+    .hidden { display: none; }
+    .toast { position: fixed; top: 66px; left: 50%; transform: translateX(-50%); background: #1d1d2b; border: 1px solid var(--red); color: #fff; padding: 10px 14px; border-radius: 10px; font-size: 13px; z-index: 50; }
   </style>
 </head>
 <body>
-<header><div class="brand">EW <span>ESPORT</span></div><div class="sub">FREE FIRE COMMUNITY TOURNAMENTS</div></header>
-<main>
-  <section id="home">
-    <div class="hero">
-      <div class="eyebrow">WELCOME TO THE ARENA</div>
-      <h1>PLAY SMART.<br>RISE TO THE TOP.</h1>
-      <p>Find community matches, join a squad and track your tournament activity.</p>
-      <button onclick="showPage('tournaments')">Explore tournaments</button>
+  <header>
+    <div class="brand-wrap">
+      <img src="./logo.png" alt="EW ESPORTS Logo" class="logo-img" onerror="this.style.display='none'" />
+      <div class="brand">EW <span>ESPORT</span></div>
     </div>
-    <div class="section-head"><h2>Your player card</h2><span class="pill">COMMUNITY</span></div>
-    <div class="wallet"><div><div class="muted">EW points · demo only</div><div class="points" id="homePoints">100 PTS</div></div><div>🎮</div></div>
-    <div class="section-head"><h2>Game modes</h2><span class="muted">Choose your arena</span></div>
-    <div class="grid">
-      <div class="card"><div class="game">BATTLE ROYALE</div><h3>Bermuda</h3><div class="meta">Squad matches · Community rooms</div></div>
-      <div class="card"><div class="game">1 VS 1</div><h3>Lone Wolf</h3><div class="meta">One-on-one skill matches</div></div>
-      <div class="card"><div class="game">TEAM FIGHT</div><h3>Clash Squad</h3><div class="meta">Fast team-based matches</div></div>
-      <div class="card"><div class="game">COMMUNITY</div><h3>Custom Room</h3><div class="meta">Room details shared by host</div></div>
+    <div class="row">
+      <div class="chip" id="hdrWallet">Guest</div>
+      <button class="sec hidden" style="padding:6px 10px;" id="btnLogout" onclick="logoutUser()">Logout</button>
     </div>
-  </section>
+  </header>
 
-  <section id="tournaments" class="hidden">
-    <div class="section-head"><h2>Available tournaments</h2><span class="muted">Sample events</span></div>
-    <div id="tournamentList" class="grid"></div>
-    <div class="notice" style="margin-top:14px">These are sample community listings. Match times, room IDs and rules must be confirmed by the organizer. No paid entry or cash prizes are enabled in this starter app.</div>
-  </section>
+  <div id="toast" class="toast hidden"></div>
 
-  <section id="walletPage" class="hidden">
-    <div class="section-head"><h2>My points</h2><span class="pill">NON-CASH</span></div>
-    <div class="wallet"><div><div class="muted">Demo points balance</div><div class="points" id="walletPoints">100 PTS</div></div><div style="font-size:26px">✦</div></div>
-    <div class="panel"><h3 style="margin-top:0">Points information</h3><p class="meta">Points are only an in-app demo counter. They have no monetary value and cannot be purchased, transferred, redeemed or withdrawn.</p></div>
-    <div class="section-head"><h2>Activity</h2></div><div id="activity" class="panel"></div>
-  </section>
+  <!-- SEPARATE SIGN-UP & LOGIN -->
+  <main id="authScreen">
+    <div class="panel" style="text-align:center;">
+      <img src="./logo.png" alt="EW ESPORTS Logo" class="hero-logo" onerror="this.style.display='none'" />
+      <span class="tag">FIRST SIGN-UP BONUS ₹5</span>
+      <h1 style="margin-top:8px;">EW ESPORTS</h1>
+      <div class="row" style="justify-content:center; margin-bottom:12px;">
+        <button id="btnModeSignup" onclick="switchAuth('signup')">Sign-Up (नया अकाउंट)</button>
+        <button id="btnModeLogin" class="sec" onclick="switchAuth('login')">Login (पहले से अकाउंट)</button>
+      </div>
 
-  <section id="profile" class="hidden">
-    <div class="section-head"><h2>Player profile</h2></div>
-    <div class="panel">
-      <label class="muted" for="playerName">Player name</label><input class="field" id="playerName" maxlength="24" placeholder="Enter your player name">
-      <label class="muted" for="ffId">Free Fire Player UID</label><input class="field" id="ffId" inputmode="numeric" maxlength="20" placeholder="Enter your game UID">
-      <button onclick="saveProfile()">Save profile</button>
+      <div id="signupBox" style="text-align:left;">
+        <input id="suPhone" type="tel" maxlength="10" placeholder="10-अंकों का मोबाइल नंबर" />
+        <input id="suPass" type="password" placeholder="पासवर्ड बनाएं (कम से कम 6 अक्षर)" />
+        <input id="suPass2" type="password" placeholder="पासवर्ड दोबारा डालें" />
+        <input id="suPin" type="password" maxlength="6" placeholder="Recovery PIN (4-6 अंक)" />
+        <button class="ok" style="width:100%;" onclick="doSignup()">Create Account & ₹5 पाएं</button>
+      </div>
+
+      <div id="loginBox" class="hidden" style="text-align:left;">
+        <input id="liPhone" type="tel" maxlength="10" placeholder="रजिस्टर्ड मोबाइल नंबर" />
+        <input id="liPass" type="password" placeholder="अपना पासवर्ड डालें" />
+        <button style="width:100%;" onclick="doLogin()">Login</button>
+        <div class="row" style="margin-top:8px; justify-content:space-between;">
+          <button type="button" class="sec" onclick="toggleResetBox()">Forgot Password (PIN से Reset)</button>
+        </div>
+        <div id="resetBox" class="hidden" style="margin-top:8px;">
+          <input id="rstPhone" type="tel" maxlength="10" placeholder="रजिस्टर्ड मोबाइल नंबर" />
+          <input id="rstPin" type="password" maxlength="6" placeholder="Recovery PIN" />
+          <input id="rstPass" type="password" placeholder="नया पासवर्ड (कम से कम 6 अक्षर)" />
+          <button type="button" class="warn" style="width:100%;" onclick="resetPasswordByPin()">Reset Password</button>
+        </div>
+      </div>
+      <p class="muted" id="authStatus" style="margin-top:8px;"></p>
     </div>
-    <div class="panel"><h3 style="margin-top:0">Account & safety</h3><p class="meta">This starter version stores demo profile data on this device. Real phone-number OTP login, secure accounts and organizer permissions require a trusted backend before public release.</p></div>
-  </section>
-</main>
-<nav class="tabs">
-  <button id="tab-home" class="active" onclick="showPage('home')">⌂<br>Home</button>
-  <button id="tab-tournaments" onclick="showPage('tournaments')">♜<br>Matches</button>
-  <button id="tab-walletPage" onclick="showPage('walletPage')">✦<br>Points</button>
-  <button id="tab-profile" onclick="showPage('profile')">◉<br>Profile</button>
-</nav>
-<script>
-const events = [
- {id:1,mode:"Lone Wolf",map:"Iron Cage",date:"Community schedule",players:"1 vs 1",status:"Open"},
- {id:2,mode:"Battle Royale",map:"Bermuda",date:"Community schedule",players:"Squad",status:"Open"},
- {id:3,mode:"Clash Squad",map:"Random map",date:"Community schedule",players:"4 vs 4",status:"Open"},
- {id:4,mode:"Battle Royale",map:"Bermuda",date:"Community schedule",players:"Solo",status:"Open"}
-];
-let joined = JSON.parse(localStorage.getItem("ewJoined") || "[]");
-let activity = JSON.parse(localStorage.getItem("ewActivity") || "[]");
-let profile = JSON.parse(localStorage.getItem("ewProfile") || '{"name":"","uid":""}');
-const points = 100;
-function showPage(id){
- document.querySelectorAll("main section").forEach(s=>s.classList.add("hidden"));
- document.getElementById(id).classList.remove("hidden");
- document.querySelectorAll(".tabs button").forEach(b=>b.classList.remove("active"));
- document.getElementById("tab-"+id).classList.add("active");
- if(id==="tournaments") renderEvents();
- if(id==="walletPage") renderActivity();
-}
-function renderEvents(){
- const host=document.getElementById("tournamentList");
- host.innerHTML=events.map(e=>`<article class="card"><div class="game">${e.mode.toUpperCase()}</div><h3>${e.map}</h3><div class="meta">${e.players}<br>${e.date}<br><span class="pill">${e.status}</span></div><button ${joined.includes(e.id)?"disabled":""} onclick="joinEvent(${e.id})">${joined.includes(e.id)?"Joined":"Join free match"}</button></article>`).join("");
-}
-function joinEvent(id){
- const e=events.find(x=>x.id===id); if(!e||joined.includes(id))return;
- joined.push(id); localStorage.setItem("ewJoined",JSON.stringify(joined));
- activity.unshift({label:"Joined "+e.mode+" · "+e.map,when:new Date().toLocaleDateString()});
- localStorage.setItem("ewActivity",JSON.stringify(activity)); renderEvents();
-}
-function renderActivity(){
- document.getElementById("activity").innerHTML=activity.length?activity.map(a=>`<div class="row"><span>${escapeHtml(a.label)}</span><span class="muted">${escapeHtml(a.when)}</span></div>`).join(""):'<div class="empty">No activity yet. Join a free community match to get started.</div>';
-}
-function saveProfile(){
- profile={name:document.getElementById("playerName").value.trim(),uid:document.getElementById("ffId").value.trim()};
- localStorage.setItem("ewProfile",JSON.stringify(profile)); alert("Demo profile saved on this device.");
-}
-function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
-document.getElementById("playerName").value=profile.name;
-document.getElementById("ffId").value=profile.uid;
-document.getElementById("homePoints").textContent=points+" PTS";
-document.getElementById("walletPoints").textContent=points+" PTS";
-renderEvents();
-</script>
+  </main>
+
+  <!-- MAIN APP -->
+  <main id="appScreen" class="hidden">
+    <section id="sec-home">
+      <div class="violet-card">
+        <div class="row" style="justify-content:space-between;">
+          <div>
+            <div style="font-size:12px; opacity:0.9;">Wallet Balance • <b id="uPhone">-</b></div>
+            <div class="bal" id="homeBal">₹0</div>
+          </div>
+          <span class="chip">Instant UPI UTR</span>
+        </div>
+        <div class="grid4" id="homeAddGrid" style="margin-top:10px;"></div>
+        <input id="homeUtr" type="text" maxlength="24" placeholder="UPI UTR डालें (उदा. 435512345678)" style="margin-top:8px;" />
+        <button class="ok" style="width:100%;" onclick="addMoneyFromHome()">UTR डालकर तुरंत Add करें</button>
+      </div>
+
+      <div class="panel">
+        <div class="row" style="justify-content:space-between; margin-bottom:8px;">
+          <h3 style="margin:0;">Tournament Modes</h3>
+          <button class="sec" onclick="toggleSideBySide()" id="btnViewMode">Side-by-Side: ON</button>
+        </div>
+        <div class="grid3" id="modeBar"></div>
+        <div id="homeMatches" class="grid3" style="margin-top:10px;"></div>
+      </div>
+
+      <div class="panel">
+        <h3>Customer Care</h3>
+        <div class="row">
+          <a class="chip" href="https://wa.me/919234696438" target="_blank" rel="noopener">WhatsApp: 9234696438</a>
+          <a class="chip" href="https://t.me/Ankit_311" target="_blank" rel="noopener">Telegram: t.me/Ankit_311</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="sec-matches" class="hidden">
+      <div class="panel">
+        <h2>Matches</h2>
+        <div id="matchesGrid" class="grid3"></div>
+      </div>
+    </section>
+
+    <section id="sec-wallet" class="hidden">
+      <div class="panel">
+        <h2>Withdraw (Min ₹50 • Admin Approval)</h2>
+        <p class="muted">उपलब्ध बैलेंस: <b id="walletBal">₹0</b> — विड्रॉल पर अपनी UPI ID डालें ताकि एडमिन भुगतान कर सके।</p>
+        <input id="wdUpi" type="text" placeholder="UPI ID (जैसे player@upi)" />
+        <input id="wdUpiConfirm" type="text" placeholder="UPI ID दोबारा डालें (कन्फ़र्म करें)" />
+        <select id="wdEta">
+          <option value="30">SLA Timer: 30 Minutes</option>
+          <option value="60">SLA Timer: 1 Hour</option>
+        </select>
+        <div class="grid3" id="wdAmtGrid"></div>
+        <button class="warn" style="width:100%; margin-top:8px;" onclick="doWithdraw()">Send Withdraw for Admin Approval</button>
+        <div id="myWithdrawals" style="margin-top:12px;"></div>
+      </div>
+
+      <div class="panel">
+        <h3>Transaction History</h3>
+        <div id="txList"></div>
+      </div>
+    </section>
+
+    <section id="sec-profile" class="hidden">
+      <div class="panel">
+        <h2>Profile</h2>
+        <p class="muted">मोबाइल: <b id="pPhone">-</b></p>
+        <input id="ffIgn" type="text" placeholder="Free Fire IGN" />
+        <input id="ffUid" type="text" placeholder="Free Fire UID" />
+        <button onclick="saveProfile()">Save Profile</button>
+      </div>
+      <div class="panel">
+        <h3>Customer Care</h3>
+        <div class="row">
+          <a class="chip" href="https://wa.me/919234696438" target="_blank" rel="noopener">WhatsApp: 9234696438</a>
+          <a class="chip" href="https://t.me/Ankit_311" target="_blank" rel="noopener">Telegram: t.me/Ankit_311</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="sec-admin" class="hidden">
+      <div class="panel" id="adminLockBox">
+        <h2>Admin Panel</h2>
+        <p class="muted" id="adminLockMsg">पासवर्ड छिपा हुआ है।</p>
+        <input id="adminPassInput" type="password" placeholder="Admin Passkey" autocomplete="off" />
+        <button onclick="unlockAdmin()">Unlock Admin</button>
+      </div>
+      <div class="panel hidden" id="adminDashboard">
+        <div class="row" style="justify-content:space-between;">
+          <h2>Admin Withdraw Approvals</h2>
+          <button class="sec" onclick="lockAdmin()">Lock</button>
+        </div>
+        <div id="adminWdList"></div>
+
+        <h3 style="margin-top:16px;">Create Tournament</h3>
+        <select id="admMode">
+          <option value="Battle Royale">Battle Royale</option>
+          <option value="Clash Squad">Clash Squad</option>
+          <option value="Lone Wolf">Lone Wolf</option>
+        </select>
+        <input id="admTitle" type="text" placeholder="Match Title" />
+        <div class="grid2">
+          <input id="admEntry" type="number" placeholder="Entry ₹" value="10" />
+          <input id="admPrize" type="number" placeholder="Prize ₹" value="60" />
+        </div>
+        <button class="ok" onclick="addTournament()">Add Match</button>
+      </div>
+    </section>
+  </main>
+
+  <nav id="bottomNav" class="hidden">
+    <button id="nav-home" class="active" onclick="showTab('home')">Home</button>
+    <button id="nav-matches" onclick="showTab('matches')">Matches</button>
+    <button id="nav-wallet" onclick="showTab('wallet')">Wallet</button>
+    <button id="nav-profile" onclick="showTab('profile')">Profile</button>
+    <button id="nav-admin" onclick="showTab('admin')">Admin</button>
+  </nav>
+
+  <script>
+    // SHA-256 for ankitra5713f
+    const ADMIN_HASH = "e2f80541925c8284e191f8e2e6cb070d47f3aa88b26332f506200c146416c9d2";
+    const ADD_AMOUNTS = [10, 20, 50, 100, 150, 200, 250, 300];
+    const WD_AMOUNTS = [50, 100, 150, 200, 250, 300];
+    const MODES = ["Battle Royale", "Clash Squad", "Lone Wolf"];
+    const DEFAULT_MATCHES = [
+      { mode: "Battle Royale", title: "Bermuda Full Map", entry: 10, prize: 60 },
+      { mode: "Clash Squad", title: "CS Limited Ammo", entry: 20, prize: 120 },
+      { mode: "Lone Wolf", title: "1v1 Precision", entry: 10, prize: 50 }
+    ];
+    const DB_KEY = "ew_esport_db_v5";
+    const SES_KEY = "ew_esport_ses_v5";
+    let selectedAdd = 10, selectedWd = 50, activeMode = "ALL", sideBySide = true;
+    let adminUnlocked = false, adminFails = 0, adminLockUntil = 0;
+
+    function fallbackHash(str) {
+      let h = 2166136261;
+      for (let i = 0; i < str.length; i++) { h ^= str.charCodeAt(i); h = Math.imul(h, 16777619); }
+      return (h >>> 0).toString(16).padStart(8, "0");
+    }
+    async function sha256(text) {
+      if (window.crypto && crypto.subtle) {
+        const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(text));
+        return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, "0")).join("");
+      }
+      return "fb_" + fallbackHash(text);
+    }
+    function loadDb() {
+      try {
+        const d = JSON.parse(localStorage.getItem(DB_KEY)) || {};
+        return {
+          users: d.users || {},
+          withdrawals: d.withdrawals || [],
+          utrs: d.utrs || [],
+          matches: Array.isArray(d.matches) && d.matches.length ? d.matches : DEFAULT_MATCHES
+        };
+      } catch {
+        return { users: {}, withdrawals: [], utrs: [], matches: DEFAULT_MATCHES };
+      }
+    }
+    function saveDb(db) { localStorage.setItem(DB_KEY, JSON.stringify(db)); }
+    function getPhone() { return localStorage.getItem(SES_KEY); }
+    function setPhone(p) { p ? localStorage.setItem(SES_KEY, p) : localStorage.removeItem(SES_KEY); }
+    function toast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg; el.classList.remove("hidden");
+      clearTimeout(window._t); window._t = setTimeout(() => el.classList.add("hidden"), 2600);
+    }
+    function switchAuth(mode) {
+      document.getElementById("signupBox").classList.toggle("hidden", mode !== "signup");
+      document.getElementById("loginBox").classList.toggle("hidden", mode !== "login");
+      document.getElementById("btnModeSignup").className = mode === "signup" ? "" : "sec";
+      document.getElementById("btnModeLogin").className = mode === "login" ? "" : "sec";
+      document.getElementById("authStatus").textContent = "";
+    }
+    function toggleResetBox() {
+      document.getElementById("resetBox").classList.toggle("hidden");
+    }
+    async function doSignup() {
+      const phone = document.getElementById("suPhone").value.trim();
+      const pass = document.getElementById("suPass").value;
+      const pass2 = document.getElementById("suPass2").value;
+      const pin = document.getElementById("suPin").value.trim();
+      if (!/^[6-9]\d{9}$/.test(phone)) return toast("सही 10-अंकों का मोबाइल नंबर डालें");
+      if (pass.length < 6) return toast("पासवर्ड कम से कम 6 अक्षर का रखें");
+      if (pass !== pass2) return toast("दोनों पासवर्ड एक जैसे होने चाहिए");
+      if (!/^\d{4,6}$/.test(pin)) return toast("4-6 अंकों का PIN डालें");
+
+      const db = loadDb();
+      if (db.users[phone]) return toast("यह नंबर पहले से मौजूद है — Login करें");
+      const salt = Math.random().toString(36).slice(2, 10);
+      db.users[phone] = {
+        phone, salt, passHash: await sha256(salt + ":" + pass), pinHash: await sha256(salt + ":" + pin),
+        balance: 5, ign: "", uid: "", tx: [{ label: "Welcome Bonus", amt: 5, type: "pos", at: new Date().toLocaleString() }]
+      };
+      saveDb(db); setPhone(phone); toast("अकाउंट बन गया! ₹5 बोनस मिला"); renderApp();
+    }
+    async function doLogin() {
+      const phone = document.getElementById("liPhone").value.trim();
+      const pass = document.getElementById("liPass").value;
+      const db = loadDb(), u = db.users[phone];
+      if (!u) {
+        document.getElementById("authStatus").textContent = "यह नंबर रजिस्टर्ड नहीं है। पहले Sign-Up करें।";
+        return toast("नंबर रजिस्टर्ड नहीं है");
+      }
+      const h = await sha256((u.salt || "") + ":" + pass);
+      if (h !== u.passHash) {
+        document.getElementById("authStatus").textContent = "गलत पासवर्ड।";
+        return toast("गलत पासवर्ड");
+      }
+      setPhone(phone); toast("लॉगिन सफल"); renderApp();
+    }
+    async function resetPasswordByPin() {
+      const phone = document.getElementById("rstPhone").value.trim();
+      const pin = document.getElementById("rstPin").value.trim();
+      const pass = document.getElementById("rstPass").value;
+      const db = loadDb(), u = db.users[phone];
+      if (!u) return toast("नंबर नहीं मिला");
+      if (pass.length < 6) return toast("नया पासवर्ड कम से कम 6 अक्षर का रखें");
+      if (await sha256((u.salt || "") + ":" + pin) !== u.pinHash) return toast("गलत Recovery PIN");
+      u.passHash = await sha256((u.salt || "") + ":" + pass);
+      saveDb(db); toast("पासवर्ड अपडेट हो गया"); toggleResetBox();
+    }
+    function logoutUser() { setPhone(null); adminUnlocked = false; renderApp(); }
+
+    function addMoneyFromHome() {
+      const phone = getPhone(), utr = document.getElementById("homeUtr").value.trim().toUpperCase();
+      if (!/^[A-Z0-9]{8,24}$/.test(utr)) return toast("सही UPI UTR डालें");
+      const db = loadDb(), u = db.users[phone];
+      if (!u) return;
+      if (db.utrs.some(x => x.utr === utr)) return toast("यह UTR पहले से इस्तेमाल हो चुका है");
+      u.balance += selectedAdd;
+      u.tx.unshift({ label: `UTR Add (${utr})`, amt: selectedAdd, type: "pos", at: new Date().toLocaleString() });
+      db.utrs.unshift({ utr, phone, amount: selectedAdd });
+      saveDb(db); document.getElementById("homeUtr").value = ""; toast(`₹${selectedAdd} जुड़ गए`); renderApp();
+    }
+    function toggleSideBySide() { sideBySide = !sideBySide; renderApp(); }
+    function joinMatch(title, entry) {
+      const phone = getPhone(), db = loadDb(), u = db.users[phone];
+      if (!u || u.balance < entry) return toast("बैलेंस कम है");
+      u.balance -= entry;
+      u.tx.unshift({ label: `Joined ${title}`, amt: -entry, type: "neg", at: new Date().toLocaleString() });
+      saveDb(db); toast(`${title} जॉइन हो गया`); renderApp();
+    }
+    function doWithdraw() {
+      const phone = getPhone();
+      const upi = document.getElementById("wdUpi").value.trim().toLowerCase();
+      const upi2 = document.getElementById("wdUpiConfirm").value.trim().toLowerCase();
+      const eta = Number(document.getElementById("wdEta").value || 60);
+      if (!/^[a-z0-9._-]+@[a-z0-9.-]+$/i.test(upi)) return toast("सही UPI ID डालें");
+      if (upi !== upi2) return toast("दोनों UPI ID एक जैसी होनी चाहिए");
+      const db = loadDb(), u = db.users[phone];
+      if (!u || u.balance < selectedWd) return toast("कम से कम ₹50 और पर्याप्त बैलेंस ज़रूरी है");
+      const now = Date.now();
+      u.balance -= selectedWd;
+      u.tx.unshift({ label: `Withdraw Pending (${upi})`, amt: -selectedWd, type: "neg", at: new Date(now).toLocaleString() });
+      db.withdrawals.unshift({
+        id: "WD" + now.toString().slice(-6),
+        phone, upi, amount: selectedWd, eta,
+        expiresAt: now + eta * 60000,
+        status: "Pending",
+        payoutRef: ""
+      });
+      saveDb(db);
+      document.getElementById("wdUpi").value = "";
+      document.getElementById("wdUpiConfirm").value = "";
+      toast("Withdraw Admin Approval के लिए भेजा गया");
+      renderApp();
+    }
+    function saveProfile() {
+      const phone = getPhone(), db = loadDb(), u = db.users[phone];
+      if (!u) return;
+      u.ign = document.getElementById("ffIgn").value.trim();
+      u.uid = document.getElementById("ffUid").value.trim();
+      saveDb(db); toast("प्रोफाइल सेव");
+    }
+    function addTournament() {
+      const mode = document.getElementById("admMode").value;
+      const title = document.getElementById("admTitle").value.trim();
+      const entry = Number(document.getElementById("admEntry").value || 10);
+      const prize = Number(document.getElementById("admPrize").value || 60);
+      if (!title) return toast("Match Title डालें");
+      const db = loadDb();
+      db.matches.unshift({ mode, title, entry, prize });
+      saveDb(db); document.getElementById("admTitle").value = ""; toast("मैच जुड़ गया"); renderApp();
+    }
+    async function unlockAdmin() {
+      if (Date.now() < adminLockUntil) return toast("कुछ देर बाद कोशिश करें");
+      const val = document.getElementById("adminPassInput").value;
+      const h = await sha256(val);
+      if (h !== ADMIN_HASH) {
+        adminFails++;
+        if (adminFails >= 5) { adminLockUntil = Date.now() + 60000; adminFails = 0; }
+        document.getElementById("adminLockMsg").textContent = "गलत पासवर्ड।";
+        return toast("गलत Admin Passkey");
+      }
+      adminFails = 0; adminUnlocked = true;
+      document.getElementById("adminLockBox").classList.add("hidden");
+      document.getElementById("adminDashboard").classList.remove("hidden");
+      renderAdmin();
+    }
+    function lockAdmin() {
+      adminUnlocked = false; document.getElementById("adminPassInput").value = "";
+      document.getElementById("adminDashboard").classList.add("hidden");
+      document.getElementById("adminLockBox").classList.remove("hidden");
+    }
+    function copyUpi(upi) {
+      if (navigator.clipboard) navigator.clipboard.writeText(upi).catch(() => {});
+      toast("UPI कॉपी हो गया: " + upi);
+    }
+    function setWdStatus(id, status) {
+      const db = loadDb(), req = db.withdrawals.find(w => w.id === id);
+      if (!req || req.status !== "Pending") return;
+      const refInput = document.getElementById("ref-" + id);
+      const payoutRef = refInput ? refInput.value.trim() : "";
+      if (status === "Approved" && !payoutRef) return toast("भुगतान के बाद Payment Ref / UTR डालें");
+      if (status === "Rejected" && db.users[req.phone]) {
+        db.users[req.phone].balance += req.amount;
+        db.users[req.phone].tx.unshift({ label: `Withdraw Refund (${req.id})`, amt: req.amount, type: "pos", at: new Date().toLocaleString() });
+      }
+      req.status = status;
+      req.payoutRef = payoutRef;
+      saveDb(db); toast(`Withdraw ${status}`); renderApp();
+    }
+    function fmtLeft(ms) {
+      if (ms <= 0) return "SLA पूरा — Admin Approve का इंतज़ार";
+      const s = Math.floor(ms / 1000);
+      return `${String(Math.floor(s / 60)).padStart(2, "0")}:${String(s % 60).padStart(2, "0")} बाकी`;
+    }
+    function renderAdmin() {
+      if (!adminUnlocked) return;
+      const db = loadDb();
+      document.getElementById("adminWdList").innerHTML = db.withdrawals.length ? db.withdrawals.map(w => `
+        <div class="tx">
+          <div class="tx-top">
+            <div><b>${w.id}</b> • ${w.phone} • <b>₹${w.amount}</b><div class="muted">UPI: <b>${w.upi}</b> • ${w.status}</div></div>
+            <button type="button" class="sec" onclick="copyUpi('${w.upi}')">Copy UPI</button>
+          </div>
+          ${w.status === "Pending" ? `
+            <input id="ref-${w.id}" type="text" placeholder="Payment Ref / UTR डालें" style="margin-top:8px;" />
+            <div class="row">
+              <button class="ok" onclick="setWdStatus('${w.id}','Approved')">Mark Paid & Approve</button>
+              <button class="sec" onclick="setWdStatus('${w.id}','Rejected')">Reject & Refund</button>
+            </div>
+          ` : `<div class="muted" style="margin-top:4px;">Ref: ${w.payoutRef || "-"}</div>`}
+        </div>
+      `).join("") : `<p class="muted">कोई विड्रॉल रिक्वेस्ट नहीं है।</p>`;
+    }
+    function showTab(tab) {
+      if (tab !== "admin" && adminUnlocked) lockAdmin();
+      ["home", "matches", "wallet", "profile", "admin"].forEach(t => {
+        document.getElementById("sec-" + t).classList.toggle("hidden", t !== tab);
+        document.getElementById("nav-" + t).classList.toggle("active", t === tab);
+      });
+      if (tab === "admin") renderAdmin();
+    }
+    function renderApp() {
+      const phone = getPhone(), db = loadDb(), loggedIn = !!(phone && db.users[phone]);
+      document.getElementById("authScreen").classList.toggle("hidden", loggedIn);
+      document.getElementById("appScreen").classList.toggle("hidden", !loggedIn);
+      document.getElementById("bottomNav").classList.toggle("hidden", !loggedIn);
+      document.getElementById("btnLogout").classList.toggle("hidden", !loggedIn);
+      if (!loggedIn) { document.getElementById("hdrWallet").textContent = "Guest"; return; }
+      const u = db.users[phone];
+      document.getElementById("hdrWallet").textContent = "₹" + u.balance;
+      document.getElementById("homeBal").textContent = "₹" + u.balance;
+      document.getElementById("walletBal").textContent = "₹" + u.balance;
+      document.getElementById("uPhone").textContent = u.phone;
+      document.getElementById("pPhone").textContent = u.phone;
+      document.getElementById("ffIgn").value = u.ign || "";
+      document.getElementById("ffUid").value = u.uid || "";
+      document.getElementById("btnViewMode").textContent = "Side-by-Side: " + (sideBySide ? "ON" : "OFF");
+
+      document.getElementById("homeAddGrid").innerHTML = ADD_AMOUNTS.map(a => `<button type="button" class="amt-btn ${selectedAdd === a ? "active" : ""}" onclick="selectedAdd=${a};renderApp()">₹${a}</button>`).join("");
+      document.getElementById("wdAmtGrid").innerHTML = WD_AMOUNTS.map(a => `<button type="button" class="amt-btn ${selectedWd === a ? "active" : ""}" onclick="selectedWd=${a};renderApp()">₹${a}</button>`).join("");
+      document.getElementById("modeBar").innerHTML = MODES.map(m => `<button type="button" class="mode-btn ${activeMode === m ? "active" : ""}" onclick="activeMode=activeMode==='${m}'?'ALL':'${m}';renderApp()">${m}</button>`).join("");
+
+      const list = sideBySide || activeMode === "ALL" ? db.matches : db.matches.filter(m => m.mode === activeMode);
+      const cards = list.map(m => `<div class="card"><img src="./logo.png" class="thumb" onerror="this.style.display='none'" /><div class="card-body"><span class="tag">${m.mode}</span><b>${m.title}</b><div class="muted">Entry ₹${m.entry} • Prize ₹${m.prize}</div><button onclick="joinMatch('${m.title}',${m.entry})">Join</button></div></div>`).join("");
+      document.getElementById("homeMatches").innerHTML = cards;
+      document.getElementById("matchesGrid").innerHTML = cards;
+
+      const mine = db.withdrawals.filter(w => w.phone === phone);
+      document.getElementById("myWithdrawals").innerHTML = mine.map(w => {
+        const st = w.status === "Approved" ? "Success" : w.status === "Rejected" ? "Rejected (Refunded)" : `Pending • ${fmtLeft((w.expiresAt || 0) - Date.now())}`;
+        return `<div class="tx tx-top"><div><b>${w.id}</b> • ₹${w.amount}<div class="muted">${w.upi}</div></div><span class="chip">${st}</span></div>`;
+      }).join("");
+
+      document.getElementById("txList").innerHTML = (u.tx || []).map(t => `
+        <div class="tx tx-top"><div><b>${t.label}</b><div class="muted">${t.at}</div></div><span class="${t.type}">${t.amt >= 0 ? "+" : ""}₹${t.amt}</span></div>
+      `).join("");
+      renderAdmin();
+    }
+    setInterval(() => { if (getPhone()) renderApp(); }, 1000);
+    switchAuth("signup"); renderApp();
+  </script>
 </body>
 </html>
