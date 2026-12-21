@@ -50,6 +50,16 @@
     }
     main { max-width: 880px; margin: 0 auto; padding: 14px; }
     .panel { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 14px; margin-bottom: 12px; }
+    .notice-bar {
+      background: rgba(124,58,237,0.18); border: 1px solid rgba(124,58,237,0.7);
+      border-radius: 12px; padding: 10px 12px; margin-bottom: 12px; font-size: 13px;
+    }
+    .maint-bar {
+      background: rgba(255,51,71,0.18); border: 1px solid var(--red);
+      border-radius: 12px; padding: 10px 12px; margin-bottom: 12px; font-size: 13px; font-weight: 700;
+    }
+    .stat-box { background: var(--panel2); border: 1px solid var(--line); border-radius: 12px; padding: 10px; }
+    .stat-val { font-size: 18px; font-weight: 900; }
     h1, h2, h3 { margin: 0 0 8px; }
     .muted { color: var(--muted); font-size: 13px; line-height: 1.45; }
     .row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
@@ -74,6 +84,14 @@
     .thumb img { width: 100%; height: 100%; object-fit: cover; }
     .card-body { padding: 12px; flex: 1; display: flex; flex-direction: column; gap: 6px; }
     .tag { display: inline-block; font-size: 11px; padding: 3px 8px; border-radius: 999px; background: #2a1219; color: #ff8a95; font-weight: 700; width: fit-content; }
+    .qr-box {
+      background: var(--panel2); border: 1px dashed var(--line); border-radius: 12px;
+      padding: 12px; text-align: center; margin-bottom: 10px;
+    }
+    .qr-img {
+      width: 190px; height: 190px; object-fit: contain; border-radius: 10px;
+      background: #fff; padding: 6px; margin: 8px auto; display: block;
+    }
     .tx { padding: 10px 0; border-bottom: 1px solid var(--line); font-size: 13px; }
     .tx:last-child { border-bottom: 0; }
     .tx-top { display: flex; justify-content: space-between; gap: 10px; align-items: center; flex-wrap: wrap; }
@@ -84,7 +102,7 @@
     nav button.active { color: #fff; border-top: 2px solid var(--red); background: #170c12; }
     .toast { position: fixed; top: 66px; left: 50%; transform: translateX(-50%); background: #1d1d2b; border: 1px solid var(--red); color: #fff; padding: 10px 14px; border-radius: 10px; font-size: 13px; z-index: 70; }
     .modal-backdrop { position: fixed; inset: 0; background: rgba(0,0,0,0.75); z-index: 60; display: flex; align-items: flex-end; justify-content: center; padding: 12px; }
-    .modal-card { width: 100%; max-width: 540px; background: var(--panel); border: 1px solid var(--line); border-radius: 16px; padding: 16px; max-height: 86vh; overflow: auto; }
+    .modal-card { width: 100%; max-width: 540px; background: var(--panel); border: 1px solid var(--line); border-radius: 16px; padding: 16px; max-height: 88vh; overflow: auto; }
     .hidden { display: none !important; }
   </style>
 </head>
@@ -127,6 +145,12 @@
       </div>
 
       <div id="modalAddBox">
+        <div class="qr-box">
+          <div class="muted">UPI ID: <b id="payUpiText">ankitra5713f@fam</b></div>
+          <img id="payQrImg" class="qr-img hidden" alt="Payment QR Code" />
+          <div id="payQrEmpty" class="muted" style="margin:8px 0;">Admin ने अभी QR अपलोड नहीं किया है — UPI ID से पेमेंट करें।</div>
+          <button type="button" class="sec" onclick="copyPayUpi()">Copy UPI ID</button>
+        </div>
         <div class="grid4" id="modalAddGrid"></div>
         <input id="modalUtr" type="text" maxlength="24" placeholder="UPI UTR डालें (उदा. 435512345678)" style="margin-top:8px;" />
         <button type="button" class="ok" style="width:100%;" onclick="addMoneyFromModal()">UTR डालकर तुरंत Add करें</button>
@@ -191,6 +215,9 @@
 
   <!-- MAIN APP -->
   <main id="appScreen" class="hidden">
+    <div id="appNoticeBar" class="notice-bar hidden"></div>
+    <div id="appMaintBar" class="maint-bar hidden">Maintenance Mode ON — नए मैच जॉइन अस्थायी रूप से बंद हैं।</div>
+
     <section id="sec-home">
       <div class="panel">
         <div class="row" style="justify-content:space-between; margin-bottom:8px;">
@@ -263,9 +290,49 @@
       </div>
       <div class="panel hidden" id="adminDashboard">
         <div class="row" style="justify-content:space-between;">
-          <h2>Admin Withdraw Approvals</h2>
+          <h2>Admin Master Control</h2>
           <button type="button" class="sec" onclick="lockAdmin()">Lock</button>
         </div>
+
+        <div class="grid4" id="adminStats" style="margin-bottom:12px;"></div>
+
+        <h3>Feature Switches</h3>
+        <div class="row" style="margin-bottom:12px;">
+          <button type="button" class="warn" id="btnMaintToggle" onclick="toggleControlFlag('maintenance','Maintenance')">Maintenance: OFF</button>
+          <button type="button" class="ok" id="btnAddToggle" onclick="toggleControlFlag('allowAdd','Add Money')">Add Money: ON</button>
+          <button type="button" class="ok" id="btnWdToggle" onclick="toggleControlFlag('allowWithdraw','Withdraw')">Withdraw: ON</button>
+          <button type="button" class="ok" id="btnSignupToggle" onclick="toggleControlFlag('allowSignup','Sign-Up')">Sign-Up: ON</button>
+        </div>
+
+        <h3>App Notice</h3>
+        <input id="admNotice" type="text" placeholder="होम स्क्रीन पर Notice लिखें (जैसे: आज शाम 8 बजे Custom)" />
+        <button type="button" class="ok" onclick="saveAppControl()">Notice Save</button>
+
+        <h3 style="margin-top:14px;">Payment UPI & QR Code</h3>
+        <input id="admUpiId" type="text" placeholder="Admin UPI ID (उदा. ankitra5713f@fam)" />
+        <label class="muted" style="display:block; margin-bottom:4px;">QR Code Image चुनें</label>
+        <input id="admQrFile" type="file" accept="image/*" onchange="handleQrUpload(event)" />
+        <div class="qr-box">
+          <img id="admQrPreview" class="qr-img hidden" alt="Admin QR Preview" />
+          <div id="admQrNone" class="muted">कोई QR सेट नहीं है</div>
+          <div class="row" style="justify-content:center; margin-top:8px;">
+            <button type="button" class="ok" onclick="savePaymentSettings()">UPI Save करें</button>
+            <button type="button" class="sec" onclick="clearPaymentQr()">QR हटाएं</button>
+          </div>
+        </div>
+
+        <h3>User Wallet & Ban Control</h3>
+        <input id="admTargetPhone" type="tel" maxlength="10" placeholder="User मोबाइल नंबर (उदा. 9000000005)" />
+        <input id="admWalletAmt" type="number" placeholder="Amount ₹ (उदा. 50)" />
+        <div class="row" style="margin-bottom:10px;">
+          <button type="button" class="ok" onclick="adminAdjustBalance('add')">Add ₹</button>
+          <button type="button" class="warn" onclick="adminAdjustBalance('sub')">Deduct ₹</button>
+          <button type="button" class="sec" onclick="adminAdjustBalance('set')">Set Exact ₹</button>
+          <button type="button" onclick="adminToggleBan()">Ban / Unban</button>
+        </div>
+        <div id="adminUserList" style="margin-bottom:12px;"></div>
+
+        <h3>Admin Withdraw Approvals</h3>
         <div id="adminWdList"></div>
 
         <h3 style="margin-top:16px;">Create Tournament</h3>
@@ -279,7 +346,24 @@
           <input id="admEntry" type="number" placeholder="Entry ₹" value="10" />
           <input id="admPrize" type="number" placeholder="Prize ₹" value="60" />
         </div>
+        <div class="grid2">
+          <input id="admRoomId" type="text" placeholder="Room ID (optional)" />
+          <input id="admRoomPass" type="text" placeholder="Room Pass (optional)" />
+        </div>
         <button type="button" class="ok" onclick="addTournament()">Add Match</button>
+
+        <h3 style="margin-top:16px;">Manage Matches & Room Details</h3>
+        <div id="adminMatchList"></div>
+
+        <h3 style="margin-top:16px;">UTR Logs</h3>
+        <div id="adminUtrList"></div>
+
+        <h3 style="margin-top:16px;">Backup & Reset</h3>
+        <div class="row">
+          <button type="button" class="sec" onclick="exportDbJson()">Copy JSON Backup</button>
+          <button type="button" class="warn" onclick="resetDefaultMatches()">Reset Matches</button>
+          <button type="button" onclick="factoryResetDb()">Factory Reset</button>
+        </div>
       </div>
     </section>
   </main>
@@ -294,13 +378,14 @@
 
   <script>
     const ADMIN_PASSKEY = "ankitra5713f";
+    const DEFAULT_UPI = "ankitra5713f@fam";
     const ADD_AMOUNTS = [10, 20, 50, 100, 150, 200, 250, 300];
     const WD_AMOUNTS = [50, 100, 150, 200, 250, 300];
     const MODES = ["Battle Royale", "Clash Squad", "Lone Wolf"];
     const DEFAULT_MATCHES = [
-      { mode: "Battle Royale", title: "Bermuda Full Map", entry: 10, prize: 60 },
-      { mode: "Clash Squad", title: "CS Limited Ammo", entry: 20, prize: 120 },
-      { mode: "Lone Wolf", title: "1v1 Precision", entry: 10, prize: 50 }
+      { mode: "Battle Royale", title: "Bermuda Full Map", entry: 10, prize: 60, roomId: "", roomPass: "" },
+      { mode: "Clash Squad", title: "CS Limited Ammo", entry: 20, prize: 120, roomId: "", roomPass: "" },
+      { mode: "Lone Wolf", title: "1v1 Precision", entry: 10, prize: 50, roomId: "", roomPass: "" }
     ];
     const DB_KEY = "ew_esport_db_v5";
     const SES_KEY = "ew_esport_ses_v5";
@@ -325,14 +410,30 @@
     function loadDb() {
       try {
         const d = JSON.parse(readStore(DB_KEY)) || {};
+        const c = d.control || {};
         return {
           users: d.users || {},
           withdrawals: d.withdrawals || [],
           utrs: d.utrs || [],
-          matches: Array.isArray(d.matches) && d.matches.length ? d.matches : DEFAULT_MATCHES
+          matches: Array.isArray(d.matches) && d.matches.length ? d.matches : DEFAULT_MATCHES.map(m => ({ ...m })),
+          payment: {
+            upi: (d.payment && d.payment.upi) || DEFAULT_UPI,
+            qrDataUrl: (d.payment && d.payment.qrDataUrl) || ""
+          },
+          control: {
+            notice: c.notice || "",
+            maintenance: !!c.maintenance,
+            allowAdd: c.allowAdd !== false,
+            allowWithdraw: c.allowWithdraw !== false,
+            allowSignup: c.allowSignup !== false
+          }
         };
       } catch {
-        return { users: {}, withdrawals: [], utrs: [], matches: DEFAULT_MATCHES };
+        return {
+          users: {}, withdrawals: [], utrs: [], matches: DEFAULT_MATCHES.map(m => ({ ...m })),
+          payment: { upi: DEFAULT_UPI, qrDataUrl: "" },
+          control: { notice: "", maintenance: false, allowAdd: true, allowWithdraw: true, allowSignup: true }
+        };
       }
     }
     function saveDb(db) { writeStore(DB_KEY, JSON.stringify(db)); }
@@ -343,6 +444,154 @@
       el.textContent = msg; el.classList.remove("hidden");
       clearTimeout(window._t); window._t = setTimeout(() => el.classList.add("hidden"), 2600);
     }
+    function renderPaymentUi() {
+      const pay = loadDb().payment;
+      document.getElementById("payUpiText").textContent = pay.upi || DEFAULT_UPI;
+      const qrImg = document.getElementById("payQrImg");
+      const qrEmpty = document.getElementById("payQrEmpty");
+      if (pay.qrDataUrl) {
+        qrImg.src = pay.qrDataUrl;
+        qrImg.classList.remove("hidden");
+        qrEmpty.classList.add("hidden");
+      } else {
+        qrImg.removeAttribute("src");
+        qrImg.classList.add("hidden");
+        qrEmpty.classList.remove("hidden");
+      }
+      if (adminUnlocked) {
+        const admUpi = document.getElementById("admUpiId");
+        if (admUpi && document.activeElement !== admUpi) admUpi.value = pay.upi || DEFAULT_UPI;
+        const admPrev = document.getElementById("admQrPreview");
+        const admNone = document.getElementById("admQrNone");
+        if (pay.qrDataUrl) {
+          admPrev.src = pay.qrDataUrl;
+          admPrev.classList.remove("hidden");
+          admNone.classList.add("hidden");
+        } else {
+          admPrev.removeAttribute("src");
+          admPrev.classList.add("hidden");
+          admNone.classList.remove("hidden");
+        }
+      }
+    }
+    function copyPayUpi() {
+      const upi = loadDb().payment.upi || DEFAULT_UPI;
+      if (navigator.clipboard) navigator.clipboard.writeText(upi).catch(() => {});
+      toast("UPI ID कॉपी हो गया: " + upi);
+    }
+    function savePaymentSettings() {
+      const upi = document.getElementById("admUpiId").value.trim().toLowerCase();
+      if (!/^[a-z0-9._-]+@[a-z0-9.-]+$/i.test(upi)) return toast("सही UPI ID डालें");
+      const db = loadDb();
+      db.payment.upi = upi;
+      saveDb(db);
+      renderPaymentUi();
+      toast("UPI ID सेव हो गया");
+    }
+    function handleQrUpload(ev) {
+      const file = ev.target.files && ev.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        const db = loadDb();
+        db.payment.qrDataUrl = String(reader.result || "");
+        saveDb(db);
+        renderPaymentUi();
+        toast("QR Code अपलोड हो गया");
+      };
+      reader.readAsDataURL(file);
+    }
+    function clearPaymentQr() {
+      const db = loadDb();
+      db.payment.qrDataUrl = "";
+      saveDb(db);
+      const f = document.getElementById("admQrFile");
+      if (f) f.value = "";
+      renderPaymentUi();
+      toast("QR Code हटा दिया गया");
+    }
+    function saveAppControl() {
+      const db = loadDb();
+      db.control.notice = document.getElementById("admNotice").value.trim();
+      saveDb(db);
+      toast("Notice सेव हो गया");
+      renderApp();
+    }
+    function toggleControlFlag(key, label) {
+      const db = loadDb();
+      db.control[key] = !db.control[key];
+      saveDb(db);
+      toast(`${label}: ${db.control[key] ? "ON" : "OFF"}`);
+      renderApp();
+    }
+    function adminAdjustBalance(mode, overridePhone) {
+      const phone = (overridePhone || document.getElementById("admTargetPhone").value).trim();
+      const amt = Number(document.getElementById("admWalletAmt").value);
+      if (!phone || !Number.isFinite(amt) || amt < 0) return toast("सही मोबाइल और Amount डालें");
+      const db = loadDb(), u = db.users[phone];
+      if (!u) return toast("यह यूज़र नहीं मिला");
+      if (mode === "add") {
+        u.balance += amt;
+        u.tx.unshift({ label: "Admin Add", amt, type: "pos", at: new Date().toLocaleString() });
+      } else if (mode === "sub") {
+        u.balance = Math.max(0, u.balance - amt);
+        u.tx.unshift({ label: "Admin Deduct", amt: -amt, type: "neg", at: new Date().toLocaleString() });
+      } else {
+        const diff = amt - u.balance;
+        u.balance = amt;
+        u.tx.unshift({ label: "Admin Set Balance", amt: diff, type: diff >= 0 ? "pos" : "neg", at: new Date().toLocaleString() });
+      }
+      saveDb(db);
+      toast(`Balance updated: ₹${u.balance}`);
+      renderApp();
+    }
+    function adminToggleBan(overridePhone) {
+      const phone = (overridePhone || document.getElementById("admTargetPhone").value).trim();
+      const db = loadDb(), u = db.users[phone];
+      if (!u) return toast("यह यूज़र नहीं मिला");
+      u.banned = !u.banned;
+      saveDb(db);
+      toast(u.banned ? `${phone} Ban हो गया` : `${phone} Unban हो गया`);
+      renderApp();
+    }
+    function saveRoomInfo(idx) {
+      const db = loadDb(), m = db.matches[idx];
+      if (!m) return;
+      const rid = document.getElementById("rid-" + idx);
+      const rpass = document.getElementById("rpass-" + idx);
+      m.roomId = rid ? rid.value.trim() : "";
+      m.roomPass = rpass ? rpass.value.trim() : "";
+      saveDb(db);
+      toast("Room ID / Pass सेव हो गया");
+      renderApp();
+    }
+    function deleteMatch(idx) {
+      const db = loadDb();
+      db.matches.splice(idx, 1);
+      saveDb(db);
+      toast("मैच हट गया");
+      renderApp();
+    }
+    function resetDefaultMatches() {
+      const db = loadDb();
+      db.matches = DEFAULT_MATCHES.map(m => ({ ...m }));
+      saveDb(db);
+      toast("Default matches restore हो गए");
+      renderApp();
+    }
+    function exportDbJson() {
+      const raw = readStore(DB_KEY) || "{}";
+      if (navigator.clipboard) navigator.clipboard.writeText(raw).catch(() => {});
+      toast("JSON Backup कॉपी हो गया");
+    }
+    function factoryResetDb() {
+      removeStore(DB_KEY);
+      removeStore(SES_KEY);
+      adminUnlocked = false;
+      toast("Factory Reset पूरा");
+      renderApp();
+    }
+
     function switchModalTab(mode) {
       const isAdd = mode === "add";
       document.getElementById("modalAddBox").classList.toggle("hidden", !isAdd);
@@ -356,7 +605,10 @@
         closeWalletModal();
         return toast("पहले Login या Demo User चुनें");
       }
+      if (mode === "add" && !db.control.allowAdd) return toast("Admin ने Add Money बंद किया है");
+      if (mode === "withdraw" && !db.control.allowWithdraw) return toast("Admin ने Withdraw बंद किया है");
       document.getElementById("modalBal").textContent = "₹" + db.users[phone].balance;
+      renderPaymentUi();
       switchModalTab(mode);
       document.getElementById("walletModal").classList.remove("hidden");
     }
@@ -368,11 +620,12 @@
       if (!db.users[demoPhone]) {
         db.users[demoPhone] = {
           phone: demoPhone, passHash: simpleHash("demo123"), pinHash: simpleHash("1234"),
-          balance: 5, ign: "DemoPlayer", uid: "10000005",
+          balance: 5, ign: "DemoPlayer", uid: "10000005", banned: false,
           tx: [{ label: "Welcome Bonus", amt: 5, type: "pos", at: new Date().toLocaleString() }]
         };
         saveDb(db);
       }
+      if (db.users[demoPhone].banned) return toast("यह अकाउंट Ban है");
       setPhone(demoPhone); toast("Demo User (₹5) लॉगिन हो गया"); renderApp();
     }
     function switchAuth(mode) {
@@ -384,6 +637,8 @@
     }
     function toggleResetBox() { document.getElementById("resetBox").classList.toggle("hidden"); }
     function doSignup() {
+      const db = loadDb();
+      if (!db.control.allowSignup) return toast("Admin ने नया Sign-Up बंद किया है");
       const phone = document.getElementById("suPhone").value.trim();
       const pass = document.getElementById("suPass").value;
       const pass2 = document.getElementById("suPass2").value;
@@ -392,11 +647,10 @@
       if (pass.length < 6) return toast("पासवर्ड कम से कम 6 अक्षर का रखें");
       if (pass !== pass2) return toast("दोनों पासवर्ड एक जैसे होने चाहिए");
       if (!/^\d{4,6}$/.test(pin)) return toast("4-6 अंकों का PIN डालें");
-      const db = loadDb();
       if (db.users[phone]) return toast("यह नंबर पहले से मौजूद है — Login करें");
       db.users[phone] = {
         phone, passHash: simpleHash(pass), pinHash: simpleHash(pin),
-        balance: 5, ign: "", uid: "",
+        balance: 5, ign: "", uid: "", banned: false,
         tx: [{ label: "Welcome Bonus", amt: 5, type: "pos", at: new Date().toLocaleString() }]
       };
       saveDb(db); setPhone(phone); toast("अकाउंट बन गया! ₹5 बोनस मिला"); renderApp();
@@ -406,6 +660,7 @@
       const pass = document.getElementById("liPass").value;
       const db = loadDb(), u = db.users[phone];
       if (!u) { document.getElementById("authStatus").textContent = "यह नंबर रजिस्टर्ड नहीं है।"; return toast("नंबर रजिस्टर्ड नहीं है"); }
+      if (u.banned) return toast("यह अकाउंट Ban है");
       if (simpleHash(pass) !== u.passHash) { document.getElementById("authStatus").textContent = "गलत पासवर्ड।"; return toast("गलत पासवर्ड"); }
       setPhone(phone); toast("लॉगिन सफल"); renderApp();
     }
@@ -422,34 +677,43 @@
     function logoutUser() { setPhone(null); adminUnlocked = false; closeWalletModal(); renderApp(); }
 
     function addMoneyFromModal() {
+      const db = loadDb();
+      if (!db.control.allowAdd) return toast("Admin ने Add Money बंद किया है");
       const phone = getPhone(), utr = document.getElementById("modalUtr").value.trim().toUpperCase();
       if (!/^[A-Z0-9]{8,24}$/.test(utr)) return toast("सही UPI UTR डालें");
-      const db = loadDb(), u = db.users[phone];
-      if (!u) return;
+      const u = db.users[phone];
+      if (!u || u.banned) return;
       if (db.utrs.some(x => x.utr === utr)) return toast("यह UTR पहले से इस्तेमाल हो चुका है");
       u.balance += selectedAdd;
       u.tx.unshift({ label: `UTR Add (${utr})`, amt: selectedAdd, type: "pos", at: new Date().toLocaleString() });
-      db.utrs.unshift({ utr, phone, amount: selectedAdd });
+      db.utrs.unshift({ utr, phone, amount: selectedAdd, at: new Date().toLocaleString() });
       saveDb(db); document.getElementById("modalUtr").value = ""; closeWalletModal();
       toast(`₹${selectedAdd} जुड़ गए`); renderApp();
     }
     function toggleSideBySide() { sideBySide = !sideBySide; renderApp(); }
-    function joinMatch(title, entry) {
-      const phone = getPhone(), db = loadDb(), u = db.users[phone];
-      if (!u || u.balance < entry) return toast("बैलेंस कम है");
+    function joinMatch(title, entry, roomId = "", roomPass = "") {
+      const db = loadDb();
+      if (db.control.maintenance) return toast("Maintenance Mode ON — अभी जॉइन बंद है");
+      const phone = getPhone(), u = db.users[phone];
+      if (!u || u.banned) return toast("अकाउंट उपलब्ध नहीं है");
+      if (u.balance < entry) return toast("बैलेंस कम है");
       u.balance -= entry;
       u.tx.unshift({ label: `Joined ${title}`, amt: -entry, type: "neg", at: new Date().toLocaleString() });
-      saveDb(db); toast(`${title} जॉइन हो गया`); renderApp();
+      saveDb(db);
+      toast(roomId ? `${title} Joined • Room: ${roomId} / Pass: ${roomPass || "-"}` : `${title} जॉइन हो गया`);
+      renderApp();
     }
     function doWithdraw() {
+      const db = loadDb();
+      if (!db.control.allowWithdraw) return toast("Admin ने Withdraw बंद किया है");
       const phone = getPhone();
       const upi = document.getElementById("wdUpi").value.trim().toLowerCase();
       const upi2 = document.getElementById("wdUpiConfirm").value.trim().toLowerCase();
       const eta = Number(document.getElementById("wdEta").value || 60);
       if (!/^[a-z0-9._-]+@[a-z0-9.-]+$/i.test(upi)) return toast("सही UPI ID डालें");
       if (upi !== upi2) return toast("दोनों UPI ID एक जैसी होनी चाहिए");
-      const db = loadDb(), u = db.users[phone];
-      if (!u || u.balance < selectedWd) return toast("कम से कम ₹50 और पर्याप्त बैलेंस ज़रूरी है");
+      const u = db.users[phone];
+      if (!u || u.banned || u.balance < selectedWd) return toast("कम से कम ₹50 और पर्याप्त बैलेंस ज़रूरी है");
       const now = Date.now();
       u.balance -= selectedWd;
       u.tx.unshift({ label: `Withdraw Pending (${upi})`, amt: -selectedWd, type: "neg", at: new Date(now).toLocaleString() });
@@ -472,9 +736,15 @@
       const title = document.getElementById("admTitle").value.trim();
       const entry = Number(document.getElementById("admEntry").value || 10);
       const prize = Number(document.getElementById("admPrize").value || 60);
+      const roomId = document.getElementById("admRoomId").value.trim();
+      const roomPass = document.getElementById("admRoomPass").value.trim();
       if (!title) return toast("Match Title डालें");
-      const db = loadDb(); db.matches.unshift({ mode, title, entry, prize });
-      saveDb(db); document.getElementById("admTitle").value = ""; toast("मैच जुड़ गया"); renderApp();
+      const db = loadDb(); db.matches.unshift({ mode, title, entry, prize, roomId, roomPass });
+      saveDb(db);
+      document.getElementById("admTitle").value = "";
+      document.getElementById("admRoomId").value = "";
+      document.getElementById("admRoomPass").value = "";
+      toast("मैच जुड़ गया"); renderApp();
     }
     function unlockAdmin() {
       if (Date.now() < adminLockUntil) return toast("कुछ देर बाद कोशिश करें");
@@ -518,7 +788,36 @@
     }
     function renderAdmin() {
       if (!adminUnlocked) return;
+      renderPaymentUi();
       const db = loadDb();
+      const usersArr = Object.values(db.users);
+      const totalBal = usersArr.reduce((acc, u) => acc + (Number(u.balance) || 0), 0);
+      const pendingWd = db.withdrawals.filter(w => w.status === "Pending").length;
+
+      document.getElementById("adminStats").innerHTML = `
+        <div class="stat-box"><div class="muted">Users</div><div class="stat-val">${usersArr.length}</div></div>
+        <div class="stat-box"><div class="muted">Wallet Sum</div><div class="stat-val">₹${totalBal}</div></div>
+        <div class="stat-box"><div class="muted">Pending WD</div><div class="stat-val">${pendingWd}</div></div>
+        <div class="stat-box"><div class="muted">UTRs</div><div class="stat-val">${db.utrs.length}</div></div>
+      `;
+
+      const noticeEl = document.getElementById("admNotice");
+      if (noticeEl && document.activeElement !== noticeEl) noticeEl.value = db.control.notice || "";
+      document.getElementById("btnMaintToggle").textContent = "Maintenance: " + (db.control.maintenance ? "ON" : "OFF");
+      document.getElementById("btnAddToggle").textContent = "Add Money: " + (db.control.allowAdd ? "ON" : "OFF");
+      document.getElementById("btnWdToggle").textContent = "Withdraw: " + (db.control.allowWithdraw ? "ON" : "OFF");
+      document.getElementById("btnSignupToggle").textContent = "Sign-Up: " + (db.control.allowSignup ? "ON" : "OFF");
+
+      document.getElementById("adminUserList").innerHTML = usersArr.length ? usersArr.map(u => `
+        <div class="tx tx-top">
+          <div><b>${u.phone}</b> • ₹${u.balance} ${u.banned ? '<span class="neg">[BANNED]</span>' : ''}</div>
+          <div class="row">
+            <button type="button" class="sec" onclick="document.getElementById('admTargetPhone').value='${u.phone}'">Select</button>
+            <button type="button" class="sec" onclick="adminToggleBan('${u.phone}')">${u.banned ? "Unban" : "Ban"}</button>
+          </div>
+        </div>
+      `).join("") : `<p class="muted">कोई यूज़र नहीं है।</p>`;
+
       document.getElementById("adminWdList").innerHTML = db.withdrawals.length ? db.withdrawals.map(w => `
         <div class="tx">
           <div class="tx-top">
@@ -534,6 +833,24 @@
           ` : `<div class="muted" style="margin-top:4px;">Ref: ${w.payoutRef || "-"}</div>`}
         </div>
       `).join("") : `<p class="muted">कोई विड्रॉल रिक्वेस्ट नहीं है।</p>`;
+
+      document.getElementById("adminMatchList").innerHTML = db.matches.length ? db.matches.map((m, idx) => `
+        <div class="tx">
+          <div class="tx-top">
+            <div><b>${m.title}</b> <span class="muted">(${m.mode} • Entry ₹${m.entry})</span></div>
+            <button type="button" class="sec" onclick="deleteMatch(${idx})">Delete</button>
+          </div>
+          <div class="grid2" style="margin-top:6px;">
+            <input id="rid-${idx}" type="text" value="${m.roomId || ""}" placeholder="Room ID" />
+            <input id="rpass-${idx}" type="text" value="${m.roomPass || ""}" placeholder="Room Pass" />
+          </div>
+          <button type="button" class="ok" onclick="saveRoomInfo(${idx})">Save Room</button>
+        </div>
+      `).join("") : `<p class="muted">कोई मैच नहीं है।</p>`;
+
+      document.getElementById("adminUtrList").innerHTML = db.utrs.length ? db.utrs.map(x => `
+        <div class="tx tx-top"><div><b>${x.utr}</b> • ${x.phone}</div><span class="pos">+₹${x.amount}</span></div>
+      `).join("") : `<p class="muted">कोई UTR लॉग नहीं है।</p>`;
     }
     function showTab(tab) {
       if (tab !== "admin" && adminUnlocked) lockAdmin();
@@ -544,7 +861,7 @@
       if (tab === "admin") renderAdmin();
     }
     function renderApp() {
-      const phone = getPhone(), db = loadDb(), loggedIn = !!(phone && db.users[phone]);
+      const phone = getPhone(), db = loadDb(), loggedIn = !!(phone && db.users[phone] && !db.users[phone].banned);
       document.getElementById("authScreen").classList.toggle("hidden", loggedIn);
       document.getElementById("appScreen").classList.toggle("hidden", !loggedIn);
       document.getElementById("bottomNav").classList.toggle("hidden", !loggedIn);
@@ -552,6 +869,15 @@
       document.getElementById("hdrWalletBtn").classList.toggle("hidden", !loggedIn);
       document.getElementById("hdrGuest").classList.toggle("hidden", loggedIn);
       if (!loggedIn) { closeWalletModal(); return; }
+
+      const noticeBar = document.getElementById("appNoticeBar");
+      if (db.control.notice) {
+        noticeBar.textContent = "Notice: " + db.control.notice;
+        noticeBar.classList.remove("hidden");
+      } else {
+        noticeBar.classList.add("hidden");
+      }
+      document.getElementById("appMaintBar").classList.toggle("hidden", !db.control.maintenance);
 
       const u = db.users[phone];
       document.getElementById("hdrWalletText").textContent = "₹" + u.balance;
@@ -566,8 +892,13 @@
       document.getElementById("modalAddGrid").innerHTML = ADD_AMOUNTS.map(a => `<button type="button" class="amt-btn ${selectedAdd === a ? "active" : ""}" onclick="selectedAdd=${a};renderApp()">₹${a}</button>`).join("");
       document.getElementById("wdAmtGrid").innerHTML = WD_AMOUNTS.map(a => `<button type="button" class="amt-btn ${selectedWd === a ? "active" : ""}" onclick="selectedWd=${a};renderApp()">₹${a}</button>`).join("");
       document.getElementById("modeBar").innerHTML = MODES.map(m => `<button type="button" class="mode-btn ${activeMode === m ? "active" : ""}" onclick="activeMode=activeMode==='${m}'?'ALL':'${m}';renderApp()">${m}</button>`).join("");
+
       const list = sideBySide || activeMode === "ALL" ? db.matches : db.matches.filter(m => m.mode === activeMode);
-      const cards = list.map(m => ` 
+      const cards = list.map((m) => {
+        const ridEsc = (m.roomId || "").replace(/'/g, "");
+        const rpassEsc = (m.roomPass || "").replace(/'/g, "");
+        const titleEsc = (m.title || "").replace(/'/g, "");
+        return `
         <div class="card">
           <div class="thumb">
             <img src="./logo.png" alt="${m.title}" onerror="this.style.display='none';this.nextElementSibling.style.display='block';" />
@@ -578,10 +909,12 @@
           <div class="card-body">
             <span class="tag">${m.mode}</span><b>${m.title}</b>
             <div class="muted">Entry ₹${m.entry} • Prize ₹${m.prize}</div>
-            <button type="button" onclick="joinMatch('${m.title}',${m.entry})">Join</button>
+            ${m.roomId ? `<div class="muted">Room: <b>${m.roomId}</b> / Pass: <b>${m.roomPass || "-"}</b></div>` : ""}
+            <button type="button" onclick="joinMatch('${titleEsc}',${m.entry},'${ridEsc}','${rpassEsc}')">Join</button>
           </div>
         </div>
-      `).join("");
+      `;
+      }).join("");
       document.getElementById("homeMatches").innerHTML = cards;
       document.getElementById("matchesGrid").innerHTML = cards;
 
@@ -594,6 +927,7 @@
       document.getElementById("txList").innerHTML = (u.tx || []).map(t => `
         <div class="tx tx-top"><div><b>${t.label}</b><div class="muted">${t.at}</div></div><span class="${t.type}">${t.amt >= 0 ? "+" : ""}₹${t.amt}</span></div>
       `).join("");
+      renderPaymentUi();
       renderAdmin();
     }
     setInterval(() => { if (getPhone()) renderApp(); }, 1000);
