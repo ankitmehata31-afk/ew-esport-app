@@ -1,4 +1,4 @@
-TYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
@@ -38,7 +38,16 @@ TYPE html>
       padding-bottom: 76px;
       overflow-x: hidden;
     }
-    /* Register Screen (Light Screenshot Style) */
+    /* App Lock Screen */
+    .lock-overlay {
+      position: fixed; inset: 0; background: #090214; z-index: 9999;
+      display: flex; align-items: center; justify-content: center; padding: 20px;
+    }
+    .lock-box {
+      width: 100%; max-width: 360px; background: #190933; border: 1px solid #ef4444;
+      border-radius: 16px; padding: 22px; text-align: center;
+    }
+    /* Register Screen */
     .reg-wrap {
       min-height: 100vh;
       background: #f8f7fc;
@@ -94,13 +103,13 @@ TYPE html>
     .brand { display: flex; align-items: center; gap: 10px; }
     .avatar-sm {
       width: 38px; height: 38px; border-radius: 50%; overflow: hidden;
-      background: #220c44; border: 1.5px solid var(--accent);
+      background: #220c44; border: 1.5px solid #ef4444;
       display: flex; align-items: center; justify-content: center; flex-shrink: 0;
     }
     .avatar-sm img, .avatar-lg img { width: 100%; height: 100%; object-fit: cover; display: block; }
     .avatar-lg {
       width: 64px; height: 64px; border-radius: 14px; overflow: hidden;
-      background: #220c44; border: 2px solid var(--accent);
+      background: #220c44; border: 2px solid #ef4444;
       display: flex; align-items: center; justify-content: center; flex-shrink: 0;
     }
     .bal-pill {
@@ -133,6 +142,18 @@ TYPE html>
     .muted { color: var(--muted); font-size: 12px; }
     .section-title { display: flex; align-items: center; justify-content: space-between; margin: 14px 0 8px; }
     .section-title h4 { margin: 0; font-size: 15px; }
+
+    /* Post Cards */
+    .post-card {
+      border: 1px solid var(--border);
+      background: #120626;
+      border-radius: 12px;
+      overflow: hidden;
+      margin-bottom: 10px;
+    }
+    .post-thumb { width: 100%; max-height: 170px; object-fit: cover; display: block; }
+    .post-body { padding: 10px 12px; }
+    .post-title { font-size: 13px; font-weight: 800; margin: 0 0 4px; }
 
     /* Filter Pills */
     .pills { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 6px; margin-bottom: 10px; scrollbar-width: none; }
@@ -240,31 +261,49 @@ TYPE html>
   </style>
 </head>
 <body>
+  <!-- APP LOCK SCREEN -->
+  <div class="lock-overlay" id="appLockOverlay">
+    <div class="lock-box">
+      <img src="logo.png" alt="EW" style="width:54px;height:54px;border-radius:12px;margin-bottom:8px;" onerror="this.style.display='none'" />
+      <h3 style="margin:0 0 6px;">EW ESPORT Locked</h3>
+      <p class="muted" style="margin:0 0 12px;">Enter Access PIN to unlock app (Default: 1234)</p>
+      <div class="d-field"><input id="lockPinInput" type="password" placeholder="Enter PIN" /></div>
+      <button class="btn btn-red" onclick="unlockApp()">Unlock App</button>
+    </div>
+  </div>
+
   <div class="app">
-    <!-- REGISTER (Default First Screen) -->
+    <!-- REGISTER (Code & Referral Code Removed) -->
     <div id="scr-register" class="reg-wrap">
       <div class="reg-header">
         <img src="logo.png" alt="EW" onerror="this.style.display='none'" />
         <span>REGISTER</span>
       </div>
       <div class="reg-body">
-        <div class="row2">
+        <div id="ewAuthBar" style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:16px;">
+          <button type="button" id="tabSignup" class="btn btn-dark" style="padding:10px;" onclick="setAuthMode('signup')">NEW SIGNUP</button>
+          <button type="button" id="tabLogin" class="btn btn-outline" style="padding:10px;color:#161026;border-color:#2b2140;" onclick="setAuthMode('login')">LOGIN</button>
+        </div>
+
+        <div class="row2" id="signupNameRow">
           <div class="r-field"><label>First Name *</label><input id="rFn" placeholder="Ankit" /></div>
           <div class="r-field"><label>Last Name *</label><input id="rLn" placeholder="Kumar" /></div>
         </div>
-        <div class="r-field"><label>Username *</label><input id="rUn" placeholder="ankitra5713f" /></div>
-        <div class="row2">
-          <div class="r-field"><label>Code</label><select><option>+91</option></select></div>
-          <div class="r-field"><label>Mobile Number</label><input id="rMob" placeholder="9234696438" /></div>
+        <div class="r-field signup-only"><label>Username *</label><input id="rUn" placeholder="ankitra5713f" /></div>
+        <div class="r-field signup-only"><label>Mobile Number *</label><input id="rMob" placeholder="9234696438" /></div>
+        <div class="r-field signup-only"><label>Email *</label><input id="rEm" value="Vgg21382@gmail.com" /></div>
+
+        <div class="r-field login-only" style="display:none;">
+          <label>Username / Mobile / Email *</label>
+          <input id="lId" placeholder="ankitra5713f or 9234696438" />
         </div>
-        <div class="r-field"><label>Email :</label><input id="rEm" value="Vgg21382@gmail.com" /></div>
-        <div class="r-field"><label>Referral Code</label><input placeholder="EW100" /></div>
+
         <div class="r-field">
           <label>Password *</label>
           <input id="rPw" type="password" placeholder="••••••••" />
           <button class="eye-btn" type="button" onclick="togglePw()">👁</button>
         </div>
-        <button class="btn btn-dark" style="margin-top:8px;" onclick="doRegister()">SIGNUP</button>
+        <button class="btn btn-dark signup-only" style="margin-top:8px;" onclick="doRegister()">SIGNUP</button>
         <button class="btn btn-purple" style="margin-top:10px;" onclick="enterApp()">LOGIN</button>
       </div>
     </div>
@@ -287,7 +326,7 @@ TYPE html>
         </button>
       </div>
 
-      <!-- PLAY -->
+      <!-- PLAY (Read-only Posts; Post Creator is Admin-only) -->
       <section id="scr-play" class="screen active">
         <div class="hero">
           <div>
@@ -302,11 +341,7 @@ TYPE html>
           <span class="badge" onclick="goTab('matches')" style="cursor:pointer;">Matches</span>
         </div>
         <div class="card">
-          <div id="postList" style="margin-bottom:8px;"></div>
-          <div class="row2" style="grid-template-columns:1fr auto;gap:8px;align-items:center;">
-            <input id="newPost" placeholder="Post update or room alert..." style="background:#0f0422;color:#fff;border:1px solid var(--border);border-radius:8px;padding:9px;font-size:12px;" />
-            <button class="btn btn-purple" style="width:auto;padding:9px 12px;" onclick="addPost()">Post</button>
-          </div>
+          <div id="postList"></div>
         </div>
 
         <div class="section-title">
@@ -383,6 +418,7 @@ TYPE html>
           <a id="supMail" href="mailto:Vgg21382@gmail.com"><span>Customer Support (Email)</span><span>›</span></a>
           <a id="supTg" href="https://t.me/" target="_blank" rel="noopener"><span>Telegram Channel</span><span>›</span></a>
           <a id="supWa" href="https://wa.me/919234696438" target="_blank" rel="noopener"><span>WhatsApp Support</span><span>›</span></a>
+          <button onclick="lockAppNow()" style="color:#fde68a;"><span>Lock App Now</span><span>›</span></button>
           <button onclick="logoutToRegister()" style="color:#fca5a5;"><span>Logout / Register Screen</span><span>›</span></button>
         </div>
       </section>
@@ -397,15 +433,26 @@ TYPE html>
         </div>
 
         <div id="adminPanelBody" style="display:none;">
-          <!-- Custom Match Creator -->
+          <!-- Admin-Only Post Creator (Title + Thumbnail) -->
           <div class="card">
-            <h4 style="margin:0 0 10px;" id="mFormHeading">Create Custom Match</h4>
+            <h4 style="margin:0 0 10px;">Create Community Post (Admin Only)</h4>
+            <div class="d-field"><label>Post Title</label><input id="pTitle" placeholder="e.g. Lone Wolf Room Live" /></div>
+            <div class="d-field"><label>Thumbnail Image URL (recommended for sync)</label><input id="pThumbUrl" placeholder="https://.../banner.jpg or logo.png" /></div>
+            <div class="d-field"><label>Or Upload Thumbnail</label><input id="pThumbFile" type="file" accept="image/*" /></div>
+            <div class="d-field"><label>Message</label><input id="pBody" placeholder="Room ID / timing update..." /></div>
+            <button class="btn btn-purple" onclick="addAdminPost()">Publish Post</button>
+            <div id="adminPostList" style="margin-top:10px;"></div>
+          </div>
+
+          <!-- Custom Match Creator (Broadcast to All Rooms Feed) -->
+          <div class="card">
+            <h4 style="margin:0 0 10px;" id="mFormHeading">Create Custom Room (Lone Wolf / All)</h4>
             <div class="d-field">
               <label>Mode</label>
               <select id="mModeSel" onchange="toggleCustomMode()">
+                <option value="Lone Wolf">Lone Wolf</option>
                 <option value="Battle Royale">Battle Royale</option>
                 <option value="Clash Squad">Clash Squad</option>
-                <option value="Lone Wolf">Lone Wolf</option>
                 <option value="CUSTOM">Custom Mode...</option>
               </select>
             </div>
@@ -438,7 +485,7 @@ TYPE html>
               <input id="mFairPlay" type="checkbox" checked style="width:auto;" />
               <label style="margin:0;">FairPlay : ON</label>
             </div>
-            <button class="btn btn-green" onclick="saveMatch()">Save Match</button>
+            <button class="btn btn-green" onclick="saveMatch()">Save & Push Room</button>
             <button class="btn btn-outline" style="margin-top:8px;" onclick="resetMatchForm()">Clear Form</button>
           </div>
 
@@ -447,13 +494,14 @@ TYPE html>
             <div id="adminMatchList"></div>
           </div>
 
-          <!-- Contact & Demo Controls -->
+          <!-- App Lock PIN & Support -->
           <div class="card">
-            <h4 style="margin:0 0 10px;">Support & App Settings</h4>
+            <h4 style="margin:0 0 10px;">App Lock & Support Settings</h4>
+            <div class="d-field"><label>App Lock PIN</label><input id="admLockPin" placeholder="1234" /></div>
             <div class="d-field"><label>Support Email</label><input id="admEmail" /></div>
             <div class="d-field"><label>Telegram URL</label><input id="admTg" /></div>
             <div class="d-field"><label>WhatsApp URL</label><input id="admWa" /></div>
-            <button class="btn btn-purple" onclick="saveSupport()">Save Support Links</button>
+            <button class="btn btn-purple" onclick="saveSupport()">Save Settings</button>
             <div class="row2" style="margin-top:10px;">
               <button class="btn btn-outline" onclick="resetDefaultMatches()">Reset Matches</button>
               <button class="btn btn-red" onclick="resetDemoData()">Reset Demo Data</button>
@@ -497,13 +545,39 @@ TYPE html>
   </div>
 
   <script>
-    const STORE_KEY = "ew_esport_final_v2";
+    const STORE_KEY = "ew_esport_final_v3";
+    const SHARED_KEY = "ew_esport_shared_feed_v1";
+    const USERS_KEY = "ew_esport_auth_users_v1";
+    const SESSION_KEY = "ew_esport_auth_session_v1";
+    const FIREBASE_DB_URL = "https://ew-esport-app-fd62e-default-rtdb.asia-southeast1.firebasedatabase.app";
+    const CLOUD_PATH = "/ew_esport_shared_v1.json";
+
     const TIERS = [10, 20, 30, 40, 50, 100, 150, 200, 250, 300];
     const DEFAULT_MATCHES = [
-      { id: "m1", mode: "Battle Royale", title: "FREE FIRE MAX", sub: "Bermuda • Official Tournament", entry: 10, prize: 180, slots: 48, joined: false, status: "UPCOMING", fairPlay: true, roomId: "", roomPass: "" },
-      { id: "m2", mode: "Clash Squad", title: "CS 4V4 CUSTOM", sub: "Limited Ammo • Room", entry: 20, prize: 35, slots: 8, joined: false, status: "UPCOMING", fairPlay: true, roomId: "", roomPass: "" },
-      { id: "m3", mode: "Lone Wolf", title: "LONE WOLF 1V1", sub: "Iron Cage • Headshot / Custom", entry: 15, prize: 25, slots: 2, joined: false, status: "UPCOMING", fairPlay: true, roomId: "", roomPass: "" }
+      { id: "m1", mode: "Battle Royale", title: "FREE FIRE MAX", sub: "Bermuda • Official Tournament", entry: 10, prize: 180, slots: 48, status: "UPCOMING", fairPlay: true, roomId: "", roomPass: "" },
+      { id: "m2", mode: "Clash Squad", title: "CS 4V4 CUSTOM", sub: "Limited Ammo • Room", entry: 20, prize: 35, slots: 8, status: "UPCOMING", fairPlay: true, roomId: "", roomPass: "" },
+      { id: "m3", mode: "Lone Wolf", title: "LONE WOLF 1V1", sub: "Iron Cage • Headshot / Custom", entry: 15, prize: 25, slots: 2, status: "UPCOMING", fairPlay: true, roomId: "", roomPass: "" }
     ];
+    const DEFAULT_POSTS = [
+      { id: "p1", title: "Welcome to EW ESPORT", thumb: "logo.png", body: "FairPlay matches daily. Check Room ID inside My Matches." }
+    ];
+
+    function loadSharedFeed() {
+      try {
+        const s = JSON.parse(localStorage.getItem(SHARED_KEY) || "null");
+        if (s && Array.isArray(s.matches) && Array.isArray(s.posts)) return s;
+      } catch {}
+      const init = {
+        matches: JSON.parse(JSON.stringify(DEFAULT_MATCHES)),
+        posts: JSON.parse(JSON.stringify(DEFAULT_POSTS))
+      };
+      localStorage.setItem(SHARED_KEY, JSON.stringify(init));
+      return init;
+    }
+
+    function saveSharedFeed(feed) {
+      localStorage.setItem(SHARED_KEY, JSON.stringify(feed));
+    }
 
     function loadState() {
       const saved = JSON.parse(localStorage.getItem(STORE_KEY) || "null");
@@ -513,29 +587,101 @@ TYPE html>
         email: "Vgg21382@gmail.com",
         tg: "https://t.me/",
         wa: "https://wa.me/919234696438",
+        lockPin: "1234",
+        unlocked: false,
         deposited: 0,
         winning: 0,
         payouts: 0,
         selectedTier: 10,
-        posts: ["Welcome to EW ESPORT! FairPlay matches daily."],
-        tx: [],
-        matches: JSON.parse(JSON.stringify(DEFAULT_MATCHES))
+        joinedIds: [],
+        tx: []
       };
     }
 
     let state = loadState();
+    let shared = loadSharedFeed();
+    let authMode = "signup";
     let activeModeFilter = "All";
     let activeMatchTab = "UPCOMING";
     let editingMatchId = null;
     let adminUnlocked = false;
     let qrInterval = null;
 
-    function save() {
+    function readUsers() {
+      try { return JSON.parse(localStorage.getItem(USERS_KEY) || "{}"); }
+      catch { return {}; }
+    }
+    function writeUsers(u) {
+      localStorage.setItem(USERS_KEY, JSON.stringify(u));
+    }
+
+    async function pushSharedToCloud(feed) {
+      try {
+        await fetch(`${FIREBASE_DB_URL}${CLOUD_PATH}`, {
+          method: "PUT",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(feed)
+        });
+      } catch (e) {
+        console.log("Cloud push skipped:", e);
+      }
+    }
+
+    async function pullSharedFromCloud() {
+      try {
+        const res = await fetch(`${FIREBASE_DB_URL}${CLOUD_PATH}?t=${Date.now()}`, { cache: "no-store" });
+        if (!res.ok) return;
+        const cloud = await res.json();
+        if (cloud && Array.isArray(cloud.matches) && Array.isArray(cloud.posts)) {
+          shared = cloud;
+          saveSharedFeed(shared);
+          renderAll();
+        }
+      } catch (e) {
+        console.log("Cloud pull skipped:", e);
+      }
+    }
+
+    function save(pushCloud = false) {
       localStorage.setItem(STORE_KEY, JSON.stringify(state));
+      saveSharedFeed(shared);
       renderAll();
+      if (pushCloud) pushSharedToCloud(shared);
     }
 
     function totalBal() { return Number(state.deposited) + Number(state.winning); }
+
+    /* App Lock */
+    function syncLockOverlay() {
+      const ov = document.getElementById("appLockOverlay");
+      ov.style.display = state.unlocked ? "none" : "flex";
+    }
+    function unlockApp() {
+      const pin = document.getElementById("lockPinInput").value.trim();
+      if (pin !== (state.lockPin || "1234")) return alert("Wrong App PIN!");
+      state.unlocked = true;
+      document.getElementById("lockPinInput").value = "";
+      save(false);
+      syncLockOverlay();
+    }
+    function lockAppNow() {
+      state.unlocked = false;
+      save(false);
+      syncLockOverlay();
+    }
+
+    /* Auth */
+    function setAuthMode(mode) {
+      authMode = mode;
+      const isLogin = mode === "login";
+      document.getElementById("signupNameRow").style.display = isLogin ? "none" : "grid";
+      document.querySelectorAll(".signup-only").forEach(el => el.style.display = isLogin ? "none" : "block");
+      document.querySelectorAll(".login-only").forEach(el => el.style.display = isLogin ? "block" : "none");
+      document.getElementById("tabSignup").className = isLogin ? "btn btn-outline" : "btn btn-dark";
+      document.getElementById("tabSignup").style.color = isLogin ? "#161026" : "#fff";
+      document.getElementById("tabLogin").className = isLogin ? "btn btn-dark" : "btn btn-outline";
+      document.getElementById("tabLogin").style.color = isLogin ? "#fff" : "#161026";
+    }
 
     function togglePw() {
       const p = document.getElementById("rPw");
@@ -543,15 +689,48 @@ TYPE html>
     }
 
     function doRegister() {
-      const u = document.getElementById("rUn").value.trim();
-      const e = document.getElementById("rEm").value.trim();
-      if (u) state.user = u;
-      if (e) state.email = e;
-      save();
-      enterApp();
+      const fn = (document.getElementById("rFn").value || "").trim();
+      const ln = (document.getElementById("rLn").value || "").trim();
+      const un = (document.getElementById("rUn").value || "").trim().toLowerCase();
+      const mob = (document.getElementById("rMob").value || "").trim();
+      const em = (document.getElementById("rEm").value || "").trim().toLowerCase();
+      const pw = document.getElementById("rPw").value || "";
+
+      if (!fn || !ln || !un || !pw) return alert("First Name, Last Name, Username और Password ज़रूरी हैं।");
+      if (!/^\d{10}$/.test(mob)) return alert("सही 10 अंकों का Mobile Number डालें।");
+      if (!em.includes("@")) return alert("सही Email डालें।");
+      if (pw.length < 6) return alert("Password कम से कम 6 अक्षरों का होना चाहिए।");
+
+      const users = readUsers();
+      if (users[un]) return alert("यह Username पहले से मौजूद है। LOGIN पर क्लिक करें।");
+      users[un] = { fn, ln, un, mob, em, pw };
+      writeUsers(users);
+      localStorage.setItem(SESSION_KEY, un);
+      state.user = un;
+      state.email = em;
+      save(false);
+      openShell();
     }
 
     function enterApp() {
+      if (authMode !== "login") {
+        setAuthMode("login");
+        return alert("अपना Username/Mobile/Email और Password डालें।");
+      }
+      const id = (document.getElementById("lId").value || "").trim().toLowerCase();
+      const pw = document.getElementById("rPw").value || "";
+      if (!id || !pw) return alert("ID और Password दोनों डालें।");
+      const users = readUsers();
+      const found = Object.values(users).find(u => (u.un === id || u.em === id || u.mob === id) && u.pw === pw);
+      if (!found) return alert("अकाउंट नहीं मिला या Password गलत है।");
+      localStorage.setItem(SESSION_KEY, found.un);
+      state.user = found.un;
+      state.email = found.em;
+      save(false);
+      openShell();
+    }
+
+    function openShell() {
       document.getElementById("scr-register").style.display = "none";
       document.getElementById("mainShell").style.display = "block";
       goTab("play");
@@ -573,6 +752,7 @@ TYPE html>
       document.getElementById("topTitle").textContent = titles[tab] || "EW ESPORT";
     }
 
+    /* Admin */
     function openAdminTab() {
       goTab("admin");
       document.getElementById("adminLockBox").style.display = adminUnlocked ? "none" : "block";
@@ -589,25 +769,50 @@ TYPE html>
     }
 
     function fillSupportInputs() {
+      document.getElementById("admLockPin").value = state.lockPin || "1234";
       document.getElementById("admEmail").value = state.email;
       document.getElementById("admTg").value = state.tg;
       document.getElementById("admWa").value = state.wa;
     }
 
     function saveSupport() {
+      state.lockPin = document.getElementById("admLockPin").value.trim() || state.lockPin || "1234";
       state.email = document.getElementById("admEmail").value.trim() || state.email;
       state.tg = document.getElementById("admTg").value.trim() || state.tg;
       state.wa = document.getElementById("admWa").value.trim() || state.wa;
-      save();
-      alert("Support links saved!");
+      save(false);
+      alert("Settings saved!");
     }
 
-    function addPost() {
-      const inp = document.getElementById("newPost");
-      if (!inp.value.trim()) return;
-      state.posts.unshift(inp.value.trim());
-      inp.value = "";
-      save();
+    function addAdminPost() {
+      const title = document.getElementById("pTitle").value.trim();
+      const body = document.getElementById("pBody").value.trim();
+      const urlInput = document.getElementById("pThumbUrl").value.trim();
+      const fileInput = document.getElementById("pThumbFile");
+      if (!title && !body) return alert("Enter post title or message.");
+
+      const finish = (thumb) => {
+        shared.posts.unshift({ id: "p" + Date.now(), title: title || "EW ESPORT Update", thumb, body });
+        document.getElementById("pTitle").value = "";
+        document.getElementById("pBody").value = "";
+        document.getElementById("pThumbUrl").value = "";
+        fileInput.value = "";
+        save(true);
+        alert("Post published & synced!");
+      };
+
+      if (fileInput.files && fileInput.files[0]) {
+        const reader = new FileReader();
+        reader.onload = () => finish(reader.result);
+        reader.readAsDataURL(fileInput.files[0]);
+      } else {
+        finish(urlInput || "");
+      }
+    }
+
+    function deletePost(id) {
+      shared.posts = shared.posts.filter(p => p.id !== id);
+      save(true);
     }
 
     function toggleCustomMode() {
@@ -630,22 +835,22 @@ TYPE html>
       if (!title) return alert("Enter Match Title");
 
       if (editingMatchId) {
-        const idx = state.matches.findIndex(m => m.id === editingMatchId);
-        if (idx > -1) Object.assign(state.matches[idx], { mode, title, sub, entry, prize, slots, status, roomId, roomPass, fairPlay });
+        const idx = shared.matches.findIndex(m => m.id === editingMatchId);
+        if (idx > -1) Object.assign(shared.matches[idx], { mode, title, sub, entry, prize, slots, status, roomId, roomPass, fairPlay });
       } else {
-        state.matches.unshift({ id: "m" + Date.now(), mode, title, sub, entry, prize, slots, status, roomId, roomPass, fairPlay, joined: false });
+        shared.matches.unshift({ id: "m" + Date.now(), mode, title, sub, entry, prize, slots, status, roomId, roomPass, fairPlay });
       }
       resetMatchForm();
-      save();
-      alert("Match saved!");
+      save(true);
+      alert("Custom room saved & pushed to Firebase!");
     }
 
     function editMatch(id) {
-      const m = state.matches.find(x => x.id === id);
+      const m = shared.matches.find(x => x.id === id);
       if (!m) return;
       editingMatchId = id;
-      document.getElementById("mFormHeading").textContent = "Edit Match";
-      const known = ["Battle Royale", "Clash Squad", "Lone Wolf"];
+      document.getElementById("mFormHeading").textContent = "Edit Custom Room";
+      const known = ["Lone Wolf", "Battle Royale", "Clash Squad"];
       if (known.includes(m.mode)) {
         document.getElementById("mModeSel").value = m.mode;
         document.getElementById("customModeWrap").style.display = "none";
@@ -667,13 +872,13 @@ TYPE html>
 
     function deleteMatch(id) {
       if (!confirm("Delete this match?")) return;
-      state.matches = state.matches.filter(m => m.id !== id);
-      save();
+      shared.matches = shared.matches.filter(m => m.id !== id);
+      save(true);
     }
 
     function resetMatchForm() {
       editingMatchId = null;
-      document.getElementById("mFormHeading").textContent = "Create Custom Match";
+      document.getElementById("mFormHeading").textContent = "Create Custom Room (Lone Wolf / All)";
       document.getElementById("mTitle").value = "";
       document.getElementById("mSub").value = "";
       document.getElementById("mEntry").value = "";
@@ -684,15 +889,16 @@ TYPE html>
     }
 
     function joinMatch(id) {
-      const m = state.matches.find(x => x.id === id);
+      const m = shared.matches.find(x => x.id === id);
       if (!m) return;
-      if (m.joined) { goTab("matches"); return; }
+      const joined = state.joinedIds.includes(id);
+      if (joined) { goTab("matches"); return; }
       if (totalBal() < m.entry) { alert("Insufficient balance! Please add money."); openPayModal(); return; }
       if (state.deposited >= m.entry) state.deposited -= m.entry;
       else { const rem = m.entry - state.deposited; state.deposited = 0; state.winning = Math.max(0, state.winning - rem); }
-      m.joined = true;
+      state.joinedIds.push(id);
       state.tx.unshift(`Joined ${m.title} (-₹${m.entry})`);
-      save();
+      save(false);
       alert("Joined! Check My Matches for Room ID & Password.");
     }
 
@@ -735,7 +941,7 @@ TYPE html>
         const b = document.createElement("button");
         b.className = "chip" + (state.selectedTier === t ? " active" : "");
         b.textContent = "₹" + t;
-        b.onclick = () => { state.selectedTier = t; save(); renderQr(); };
+        b.onclick = () => { state.selectedTier = t; save(false); renderQr(); };
         wrap.appendChild(b);
       });
     }
@@ -747,7 +953,7 @@ TYPE html>
       state.tx.unshift(`Added ₹${state.selectedTier} (UTR: ${utr})`);
       document.getElementById("utrBox").value = "";
       closePayModal();
-      save();
+      save(false);
     }
 
     function openWithdrawModal() { document.getElementById("wdModal").classList.add("open"); }
@@ -763,42 +969,47 @@ TYPE html>
       document.getElementById("wdAmt").value = "";
       document.getElementById("wdUpi").value = "";
       closeWithdrawModal();
-      save();
+      save(false);
     }
 
     function resetDefaultMatches() {
-      state.matches = JSON.parse(JSON.stringify(DEFAULT_MATCHES));
-      save();
-      alert("Default matches restored!");
+      shared.matches = JSON.parse(JSON.stringify(DEFAULT_MATCHES));
+      save(true);
+      alert("Default matches restored & synced!");
     }
 
     function resetDemoData() {
-      if (!confirm("Reset all demo data (balance, matches, posts)?")) return;
+      if (!confirm("Reset all demo data?")) return;
       localStorage.removeItem(STORE_KEY);
+      localStorage.removeItem(SHARED_KEY);
       state = loadState();
-      save();
+      shared = loadSharedFeed();
+      save(true);
       alert("Demo data reset!");
     }
 
     function renderMatchesTab() {
-      const list = state.matches.filter(m => m.status === activeMatchTab);
+      const list = shared.matches.filter(m => m.status === activeMatchTab);
       const box = document.getElementById("myMatchesList");
       if (!list.length) { box.innerHTML = `<div class="card muted">No ${activeMatchTab} matches found.</div>`; return; }
-      box.innerHTML = list.map(m => `
-        <div class="card">
-          <div style="display:flex;justify-content:space-between;align-items:center;">
-            <span class="badge">${m.mode}</span>
-            <span class="badge fp">${m.fairPlay ? "FairPlay : ON" : "Custom"}</span>
+      box.innerHTML = list.map(m => {
+        const joined = state.joinedIds.includes(m.id);
+        return `
+          <div class="card">
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <span class="badge">${m.mode}</span>
+              <span class="badge fp">${m.fairPlay ? "FairPlay : ON" : "Custom"}</span>
+            </div>
+            <h4 style="margin:8px 0 3px;">${m.title}</h4>
+            <div class="muted">${m.sub} • Entry ₹${m.entry} • Prize ₹${m.prize}</div>
+            <div style="margin-top:8px;font-size:12px;">
+              Room ID: <strong>${joined ? (m.roomId || "TBA") : "Join to unlock"}</strong> |
+              Pass: <strong>${joined ? (m.roomPass || "TBA") : "Locked"}</strong>
+            </div>
+            ${!joined ? `<button class="btn btn-green" style="margin-top:10px;" onclick="joinMatch('${m.id}')">Join Match (₹${m.entry})</button>` : ""}
           </div>
-          <h4 style="margin:8px 0 3px;">${m.title}</h4>
-          <div class="muted">${m.sub} • Entry ₹${m.entry} • Prize ₹${m.prize}</div>
-          <div style="margin-top:8px;font-size:12px;">
-            Room ID: <strong>${m.joined ? (m.roomId || "TBA") : "Join to unlock"}</strong> |
-            Pass: <strong>${m.joined ? (m.roomPass || "TBA") : "Locked"}</strong>
-          </div>
-          ${!m.joined ? `<button class="btn btn-green" style="margin-top:10px;" onclick="joinMatch('${m.id}')">Join Match (₹${m.entry})</button>` : ""}
-        </div>
-      `).join("");
+        `;
+      }).join("");
     }
 
     function renderAll() {
@@ -815,34 +1026,51 @@ TYPE html>
       document.getElementById("supMail").href = "mailto:" + state.email;
       document.getElementById("supTg").href = state.tg;
       document.getElementById("supWa").href = state.wa;
-      document.getElementById("stPlayed").textContent = state.matches.filter(m => m.joined).length;
+      document.getElementById("stPlayed").textContent = state.joinedIds.length;
       document.getElementById("stWon").textContent = "₹" + Number(state.winning).toFixed(0);
 
-      document.getElementById("postList").innerHTML = state.posts.map(p => `<div style="padding:6px 0;border-bottom:1px solid var(--border);font-size:12px;">${p}</div>`).join("");
-      document.getElementById("txList").innerHTML = state.tx.length ? state.tx.map(x => `<div style="padding:5px 0;border-bottom:1px solid var(--border);font-size:12px;">${x}</div>`).join("") : "No transactions yet.";
-
-      // Filter pills
-      const modes = ["All", "Battle Royale", "Clash Squad", "Lone Wolf", ...new Set(state.matches.map(m => m.mode).filter(m => !["Battle Royale","Clash Squad","Lone Wolf"].includes(m)))];
-      const pillBox = document.getElementById("modePills");
-      pillBox.innerHTML = modes.map(md => `<button class="pill-btn ${activeModeFilter === md ? 'active' : ''}" onclick="activeModeFilter='${md}';renderAll();">${md}</button>`).join("");
-
-      const filtered = activeModeFilter === "All" ? state.matches : state.matches.filter(m => m.mode === activeModeFilter);
-      document.getElementById("playMatches").innerHTML = filtered.map(m => `
-        <div class="m-card">
-          <div>
-            <span class="badge fp">${m.fairPlay ? "FairPlay : ON" : m.mode}</span>
-            <p class="m-title" style="margin-top:6px;">${m.title}</p>
-            <p class="m-sub">${m.sub}</p>
-          </div>
-          <div>
-            <div class="m-meta">Entry ₹${m.entry} • Prize ₹${m.prize}</div>
-            <button class="btn ${m.joined ? 'btn-purple' : 'btn-green'}" style="margin-top:8px;padding:9px;" onclick="joinMatch('${m.id}')">${m.joined ? 'Joined ✓' : 'Play ▶'}</button>
+      document.getElementById("postList").innerHTML = shared.posts.map(p => `
+        <div class="post-card">
+          ${p.thumb ? `<img class="post-thumb" src="${p.thumb}" alt="thumb" onerror="this.style.display='none'" />` : ""}
+          <div class="post-body">
+            <p class="post-title">${p.title || "Update"}</p>
+            <div class="muted">${p.body || ""}</div>
           </div>
         </div>
       `).join("");
 
-      // Admin Match List
-      document.getElementById("adminMatchList").innerHTML = state.matches.map(m => `
+      document.getElementById("adminPostList").innerHTML = shared.posts.map(p => `
+        <div style="display:flex;justify-content:space-between;align-items:center;padding:6px 0;border-bottom:1px solid var(--border);font-size:12px;">
+          <span><strong>${p.title || "Update"}</strong> — ${p.body || ""}</span>
+          <button class="btn btn-red" style="width:auto;padding:5px 9px;font-size:11px;" onclick="deletePost('${p.id}')">Del</button>
+        </div>
+      `).join("");
+
+      document.getElementById("txList").innerHTML = state.tx.length ? state.tx.map(x => `<div style="padding:5px 0;border-bottom:1px solid var(--border);font-size:12px;">${x}</div>`).join("") : "No transactions yet.";
+
+      const modes = ["All", "Lone Wolf", "Battle Royale", "Clash Squad", ...new Set(shared.matches.map(m => m.mode).filter(m => !["Lone Wolf","Battle Royale","Clash Squad"].includes(m)))];
+      const pillBox = document.getElementById("modePills");
+      pillBox.innerHTML = modes.map(md => `<button class="pill-btn ${activeModeFilter === md ? 'active' : ''}" onclick="activeModeFilter='${md}';renderAll();">${md}</button>`).join("");
+
+      const filtered = activeModeFilter === "All" ? shared.matches : shared.matches.filter(m => m.mode === activeModeFilter);
+      document.getElementById("playMatches").innerHTML = filtered.map(m => {
+        const joined = state.joinedIds.includes(m.id);
+        return `
+          <div class="m-card">
+            <div>
+              <span class="badge fp">${m.fairPlay ? "FairPlay : ON" : m.mode}</span>
+              <p class="m-title" style="margin-top:6px;">${m.title}</p>
+              <p class="m-sub">${m.sub}</p>
+            </div>
+            <div>
+              <div class="m-meta">Entry ₹${m.entry} • Prize ₹${m.prize}</div>
+              <button class="btn ${joined ? 'btn-purple' : 'btn-red'}" style="margin-top:8px;padding:9px;background:${joined ? '' : 'linear-gradient(135deg,#ef4444,#dc2626)'};" onclick="joinMatch('${m.id}')">${joined ? 'Joined ✓' : 'Start ▶'}</button>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      document.getElementById("adminMatchList").innerHTML = shared.matches.map(m => `
         <div style="border-bottom:1px solid var(--border);padding:8px 0;">
           <div style="font-size:13px;font-weight:800;">${m.title} <span class="badge">${m.mode}</span></div>
           <div class="muted">Entry ₹${m.entry} • Prize ₹${m.prize} • ${m.status}</div>
@@ -856,155 +1084,12 @@ TYPE html>
       renderMatchesTab();
     }
 
+    syncLockOverlay();
     renderAll();
-  </script>
-
-  <script>
-    (function () {
-      const USERS_KEY = "ew_esport_auth_users_v1";
-      const SESSION_KEY = "ew_esport_auth_session_v1";
-      let authMode = "signup";
-
-      function readUsers() {
-        try { return JSON.parse(localStorage.getItem(USERS_KEY) || "{}"); }
-        catch { return {}; }
-      }
-      function writeUsers(u) {
-        localStorage.setItem(USERS_KEY, JSON.stringify(u));
-      }
-
-      // 1. Start ▶ रेड बटन + लोगो/कलर ओवरराइड
-      function applyEwOverrides() {
-        document.querySelectorAll("button").forEach(btn => {
-          const txt = btn.textContent.trim();
-          if (txt.includes("Play") && txt.includes("▶")) {
-            btn.textContent = "Start ▶";
-            btn.classList.remove("btn-green");
-            btn.classList.add("btn-red");
-            btn.style.background = "linear-gradient(135deg, #ef4444, #dc2626)";
-            btn.style.color = "#fff";
-            btn.style.border = "0";
-          }
-        });
-
-        document.querySelectorAll(".avatar-sm, .avatar-lg, .reg-header img").forEach(el => {
-          el.style.borderColor = "#ef4444";
-          el.style.boxShadow = "0 0 10px rgba(239, 68, 68, 0.35)";
-        });
-      }
-
-      // 2. लॉगिन / साइनअप वैलिडेशन
-      function ensureLoginUi() {
-        const regWrap = document.getElementById("scr-register");
-        if (!regWrap || document.getElementById("ewAuthBar")) return;
-
-        const body = regWrap.querySelector(".reg-body");
-        if (!body) return;
-
-        const bar = document.createElement("div");
-        bar.id = "ewAuthBar";
-        bar.style.cssText = "display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:16px;";
-        bar.innerHTML = `
-          <button type="button" id="tabSignup" class="btn btn-dark" style="padding:10px;">NEW SIGNUP</button>
-          <button type="button" id="tabLogin" class="btn btn-outline" style="padding:10px;color:#161026;border-color:#2b2140;">LOGIN</button>
-        `;
-        body.prepend(bar);
-
-        const idField = document.createElement("div");
-        idField.id = "ewLoginIdWrap";
-        idField.className = "r-field";
-        idField.style.display = "none";
-        idField.innerHTML = `<label>Username / Mobile / Email *</label><input id="lId" placeholder="ankitra5713f or 9234696438" />`;
-
-        const pwField = document.getElementById("rPw")?.closest(".r-field");
-        if (pwField) pwField.parentElement.insertBefore(idField, pwField);
-
-        const setMode = (mode) => {
-          authMode = mode;
-          const isLogin = mode === "login";
-          document.getElementById("tabSignup").className = isLogin ? "btn btn-outline" : "btn btn-dark";
-          document.getElementById("tabSignup").style.color = isLogin ? "#161026" : "#fff";
-          document.getElementById("tabLogin").className = isLogin ? "btn btn-dark" : "btn btn-outline";
-          document.getElementById("tabLogin").style.color = isLogin ? "#fff" : "#161026";
-
-          document.getElementById("ewLoginIdWrap").style.display = isLogin ? "block" : "none";
-          ["rFn", "rLn", "rUn", "rMob", "rEm"].forEach(id => {
-            const el = document.getElementById(id)?.closest(".r-field");
-            if (el) el.style.display = isLogin ? "none" : "block";
-          });
-          const row2 = regWrap.querySelector(".reg-body .row2");
-          if (row2) row2.style.display = isLogin ? "none" : "grid";
-        };
-
-        document.getElementById("tabSignup").onclick = () => setMode("signup");
-        document.getElementById("tabLogin").onclick = () => setMode("login");
-
-        window.doRegister = function () {
-          const fn = (document.getElementById("rFn")?.value || "").trim();
-          const ln = (document.getElementById("rLn")?.value || "").trim();
-          const un = (document.getElementById("rUn")?.value || "").trim().toLowerCase();
-          const mob = (document.getElementById("rMob")?.value || "").trim();
-          const em = (document.getElementById("rEm")?.value || "").trim().toLowerCase();
-          const pw = document.getElementById("rPw")?.value || "";
-
-          if (!fn || !ln || !un || !pw) return alert("First Name, Last Name, Username और Password ज़रूरी हैं।");
-          if (!/^\d{10}$/.test(mob)) return alert("सही 10 अंकों का Mobile Number डालें।");
-          if (!em.includes("@")) return alert("सही Email डालें।");
-          if (pw.length < 6) return alert("Password कम से कम 6 अक्षरों का होना चाहिए।");
-
-          const users = readUsers();
-          if (users[un]) return alert("यह Username पहले से मौजूद है। LOGIN पर क्लिक करें।");
-
-          users[un] = { fn, ln, un, mob, em, pw };
-          writeUsers(users);
-          localStorage.setItem(SESSION_KEY, un);
-
-          if (typeof state === "object" && state) {
-            state.user = un;
-            state.email = em;
-            if (typeof save === "function") save();
-          }
-          document.getElementById("scr-register").style.display = "none";
-          document.getElementById("mainShell").style.display = "block";
-          if (typeof goTab === "function") goTab("play");
-        };
-
-        const origEnter = window.enterApp;
-        window.enterApp = function () {
-          if (authMode !== "login") {
-            setMode("login");
-            return alert("पहले अपना Username/Mobile/Email और Password डालें।");
-          }
-          const id = (document.getElementById("lId")?.value || "").trim().toLowerCase();
-          const pw = document.getElementById("rPw")?.value || "";
-          if (!id || !pw) return alert("ID और Password दोनों डालें।");
-
-          const users = readUsers();
-          const found = Object.values(users).find(
-            u => (u.un === id || u.em === id || u.mob === id) && u.pw === pw
-          );
-          if (!found) return alert("अकाउंट नहीं मिला या Password गलत है। पहले NEW SIGNUP करें।");
-
-          localStorage.setItem(SESSION_KEY, found.un);
-          if (typeof state === "object" && state) {
-            state.user = found.un;
-            state.email = found.em;
-            if (typeof save === "function") save();
-          }
-          if (typeof origEnter === "function") origEnter();
-          else {
-            document.getElementById("scr-register").style.display = "none";
-            document.getElementById("mainShell").style.display = "block";
-          }
-        };
-      }
-
-      window.addEventListener("DOMContentLoaded", () => {
-        ensureLoginUi();
-        applyEwOverrides();
-        setInterval(applyEwOverrides, 600);
-      });
-    })();
+    window.addEventListener("DOMContentLoaded", () => {
+      pullSharedFromCloud();
+      setInterval(pullSharedFromCloud, 5000);
+    });
   </script>
 </body>
 </html>
