@@ -857,203 +857,154 @@
     }
 
     renderAll();
-  </script><script>
-  (function () {
-    const APP_VERSION_CODE = 1; // नया APK बनाते समय इसे 2, 3, 4... बढ़ाओ
-    const VERSION_URL = "https://raw.githubusercontent.com/ankitmehata31-afk/ew-esport-app/main/www/version.json";
-    const USERS_KEY = "ew_esport_auth_users_v1";
-    const SESSION_KEY = "ew_esport_auth_session_v1";
-    let authMode = "signup";
+  </script>
 
-    function readUsers() {
-      try { return JSON.parse(localStorage.getItem(USERS_KEY) || "{}"); }
-      catch { return {}; }
-    }
-    function writeUsers(u) {
-      localStorage.setItem(USERS_KEY, JSON.stringify(u));
-    }
+  <script>
+    (function () {
+      const USERS_KEY = "ew_esport_auth_users_v1";
+      const SESSION_KEY = "ew_esport_auth_session_v1";
+      let authMode = "signup";
 
-    // 1. Start ▶ रेड बटन + लोगो/कलर ओवरराइड
-    function applyEwOverrides() {
-      document.querySelectorAll("button").forEach(btn => {
-        const txt = btn.textContent.trim();
-        if (txt.includes("Play") && txt.includes("▶")) {
-          btn.textContent = "Start ▶";
-          btn.classList.remove("btn-green");
-          btn.classList.add("btn-red");
-          btn.style.background = "linear-gradient(135deg, #ef4444, #dc2626)";
-          btn.style.color = "#fff";
-          btn.style.border = "0";
-        }
-      });
+      function readUsers() {
+        try { return JSON.parse(localStorage.getItem(USERS_KEY) || "{}"); }
+        catch { return {}; }
+      }
+      function writeUsers(u) {
+        localStorage.setItem(USERS_KEY, JSON.stringify(u));
+      }
 
-      document.querySelectorAll(".avatar-sm, .avatar-lg, .reg-header img").forEach(el => {
-        el.style.borderColor = "#ef4444";
-        el.style.boxShadow = "0 0 10px rgba(239, 68, 68, 0.35)";
-      });
-    }
-
-    // 2. लॉगिन / साइनअप वैलिडेशन
-    function ensureLoginUi() {
-      const regWrap = document.getElementById("scr-register");
-      if (!regWrap || document.getElementById("ewAuthBar")) return;
-
-      const body = regWrap.querySelector(".reg-body");
-      if (!body) return;
-
-      const bar = document.createElement("div");
-      bar.id = "ewAuthBar";
-      bar.style.cssText = "display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:16px;";
-      bar.innerHTML = `
-        <button type="button" id="tabSignup" class="btn btn-dark" style="padding:10px;">NEW SIGNUP</button>
-        <button type="button" id="tabLogin" class="btn btn-outline" style="padding:10px;color:#161026;border-color:#2b2140;">LOGIN</button>
-      `;
-      body.prepend(bar);
-
-      const idField = document.createElement("div");
-      idField.id = "ewLoginIdWrap";
-      idField.className = "r-field";
-      idField.style.display = "none";
-      idField.innerHTML = `<label>Username / Mobile / Email *</label><input id="lId" placeholder="ankitra5713f or 9234696438" />`;
-
-      const pwField = document.getElementById("rPw")?.closest(".r-field");
-      if (pwField) pwField.parentElement.insertBefore(idField, pwField);
-
-      const setMode = (mode) => {
-        authMode = mode;
-        const isLogin = mode === "login";
-        document.getElementById("tabSignup").className = isLogin ? "btn btn-outline" : "btn btn-dark";
-        document.getElementById("tabSignup").style.color = isLogin ? "#161026" : "#fff";
-        document.getElementById("tabLogin").className = isLogin ? "btn btn-dark" : "btn btn-outline";
-        document.getElementById("tabLogin").style.color = isLogin ? "#fff" : "#161026";
-
-        document.getElementById("ewLoginIdWrap").style.display = isLogin ? "block" : "none";
-        ["rFn", "rLn", "rUn", "rMob", "rEm"].forEach(id => {
-          const el = document.getElementById(id)?.closest(".r-field");
-          if (el) el.style.display = isLogin ? "none" : "block";
+      // 1. Start ▶ रेड बटन + लोगो/कलर ओवरराइड
+      function applyEwOverrides() {
+        document.querySelectorAll("button").forEach(btn => {
+          const txt = btn.textContent.trim();
+          if (txt.includes("Play") && txt.includes("▶")) {
+            btn.textContent = "Start ▶";
+            btn.classList.remove("btn-green");
+            btn.classList.add("btn-red");
+            btn.style.background = "linear-gradient(135deg, #ef4444, #dc2626)";
+            btn.style.color = "#fff";
+            btn.style.border = "0";
+          }
         });
-        const row2 = regWrap.querySelector(".reg-body .row2");
-        if (row2) row2.style.display = isLogin ? "none" : "grid";
-      };
 
-      document.getElementById("tabSignup").onclick = () => setMode("signup");
-      document.getElementById("tabLogin").onclick = () => setMode("login");
+        document.querySelectorAll(".avatar-sm, .avatar-lg, .reg-header img").forEach(el => {
+          el.style.borderColor = "#ef4444";
+          el.style.boxShadow = "0 0 10px rgba(239, 68, 68, 0.35)";
+        });
+      }
 
-      window.doRegister = function () {
-        const fn = (document.getElementById("rFn")?.value || "").trim();
-        const ln = (document.getElementById("rLn")?.value || "").trim();
-        const un = (document.getElementById("rUn")?.value || "").trim().toLowerCase();
-        const mob = (document.getElementById("rMob")?.value || "").trim();
-        const em = (document.getElementById("rEm")?.value || "").trim().toLowerCase();
-        const pw = document.getElementById("rPw")?.value || "";
+      // 2. लॉगिन / साइनअप वैलिडेशन
+      function ensureLoginUi() {
+        const regWrap = document.getElementById("scr-register");
+        if (!regWrap || document.getElementById("ewAuthBar")) return;
 
-        if (!fn || !ln || !un || !pw) return alert("First Name, Last Name, Username और Password ज़रूरी हैं।");
-        if (!/^\d{10}$/.test(mob)) return alert("सही 10 अंकों का Mobile Number डालें।");
-        if (!em.includes("@")) return alert("सही Email डालें।");
-        if (pw.length < 6) return alert("Password कम से कम 6 अक्षरों का होना चाहिए।");
+        const body = regWrap.querySelector(".reg-body");
+        if (!body) return;
 
-        const users = readUsers();
-        if (users[un]) return alert("यह Username पहले से मौजूद है। LOGIN पर क्लिक करें।");
+        const bar = document.createElement("div");
+        bar.id = "ewAuthBar";
+        bar.style.cssText = "display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:16px;";
+        bar.innerHTML = `
+          <button type="button" id="tabSignup" class="btn btn-dark" style="padding:10px;">NEW SIGNUP</button>
+          <button type="button" id="tabLogin" class="btn btn-outline" style="padding:10px;color:#161026;border-color:#2b2140;">LOGIN</button>
+        `;
+        body.prepend(bar);
 
-        users[un] = { fn, ln, un, mob, em, pw };
-        writeUsers(users);
-        localStorage.setItem(SESSION_KEY, un);
+        const idField = document.createElement("div");
+        idField.id = "ewLoginIdWrap";
+        idField.className = "r-field";
+        idField.style.display = "none";
+        idField.innerHTML = `<label>Username / Mobile / Email *</label><input id="lId" placeholder="ankitra5713f or 9234696438" />`;
 
-        if (typeof state === "object" && state) {
-          state.user = un;
-          state.email = em;
-          if (typeof save === "function") save();
-        }
-        document.getElementById("scr-register").style.display = "none";
-        document.getElementById("mainShell").style.display = "block";
-        if (typeof goTab === "function") goTab("play");
-      };
+        const pwField = document.getElementById("rPw")?.closest(".r-field");
+        if (pwField) pwField.parentElement.insertBefore(idField, pwField);
 
-      const origEnter = window.enterApp;
-      window.enterApp = function () {
-        if (authMode !== "login") {
-          setMode("login");
-          return alert("पहले अपना Username/Mobile/Email और Password डालें।");
-        }
-        const id = (document.getElementById("lId")?.value || "").trim().toLowerCase();
-        const pw = document.getElementById("rPw")?.value || "";
-        if (!id || !pw) return alert("ID और Password दोनों डालें।");
+        const setMode = (mode) => {
+          authMode = mode;
+          const isLogin = mode === "login";
+          document.getElementById("tabSignup").className = isLogin ? "btn btn-outline" : "btn btn-dark";
+          document.getElementById("tabSignup").style.color = isLogin ? "#161026" : "#fff";
+          document.getElementById("tabLogin").className = isLogin ? "btn btn-dark" : "btn btn-outline";
+          document.getElementById("tabLogin").style.color = isLogin ? "#fff" : "#161026";
 
-        const users = readUsers();
-        const found = Object.values(users).find(
-          u => (u.un === id || u.em === id || u.mob === id) && u.pw === pw
-        );
-        if (!found) return alert("अकाउंट नहीं मिला या Password गलत है। पहले NEW SIGNUP करें।");
+          document.getElementById("ewLoginIdWrap").style.display = isLogin ? "block" : "none";
+          ["rFn", "rLn", "rUn", "rMob", "rEm"].forEach(id => {
+            const el = document.getElementById(id)?.closest(".r-field");
+            if (el) el.style.display = isLogin ? "none" : "block";
+          });
+          const row2 = regWrap.querySelector(".reg-body .row2");
+          if (row2) row2.style.display = isLogin ? "none" : "grid";
+        };
 
-        localStorage.setItem(SESSION_KEY, found.un);
-        if (typeof state === "object" && state) {
-          state.user = found.un;
-          state.email = found.em;
-          if (typeof save === "function") save();
-        }
-        if (typeof origEnter === "function") origEnter();
-        else {
+        document.getElementById("tabSignup").onclick = () => setMode("signup");
+        document.getElementById("tabLogin").onclick = () => setMode("login");
+
+        window.doRegister = function () {
+          const fn = (document.getElementById("rFn")?.value || "").trim();
+          const ln = (document.getElementById("rLn")?.value || "").trim();
+          const un = (document.getElementById("rUn")?.value || "").trim().toLowerCase();
+          const mob = (document.getElementById("rMob")?.value || "").trim();
+          const em = (document.getElementById("rEm")?.value || "").trim().toLowerCase();
+          const pw = document.getElementById("rPw")?.value || "";
+
+          if (!fn || !ln || !un || !pw) return alert("First Name, Last Name, Username और Password ज़रूरी हैं।");
+          if (!/^\d{10}$/.test(mob)) return alert("सही 10 अंकों का Mobile Number डालें।");
+          if (!em.includes("@")) return alert("सही Email डालें।");
+          if (pw.length < 6) return alert("Password कम से कम 6 अक्षरों का होना चाहिए।");
+
+          const users = readUsers();
+          if (users[un]) return alert("यह Username पहले से मौजूद है। LOGIN पर क्लिक करें।");
+
+          users[un] = { fn, ln, un, mob, em, pw };
+          writeUsers(users);
+          localStorage.setItem(SESSION_KEY, un);
+
+          if (typeof state === "object" && state) {
+            state.user = un;
+            state.email = em;
+            if (typeof save === "function") save();
+          }
           document.getElementById("scr-register").style.display = "none";
           document.getElementById("mainShell").style.display = "block";
-        }
-      };
-    }
+          if (typeof goTab === "function") goTab("play");
+        };
 
-    // 3. रिमोट अपडेट चेकर (version.json)
-    async function checkAppUpdate() {
-      try {
-        const res = await fetch(`${VERSION_URL}?t=${Date.now()}`, { cache: "no-store" });
-        if (!res.ok) return;
-        const remote = await res.json();
-
-        if (Number(remote.versionCode) > APP_VERSION_CODE) {
-          showUpdateModal(remote);
-        }
-      } catch (err) {
-        console.log("Update check skipped:", err);
-      }
-    }
-
-    function showUpdateModal(remote) {
-      if (document.getElementById("ewUpdateModal")) return;
-
-      const modal = document.createElement("div");
-      modal.id = "ewUpdateModal";
-      modal.style.cssText =
-        "position:fixed;inset:0;background:rgba(0,0,0,0.85);display:flex;align-items:center;justify-content:center;padding:16px;z-index:9999;";
-
-      modal.innerHTML = `
-        
-        <div style="width:100%;max-width:360px;background:#190933;color:#fff;border:1px solid #ef4444;border-radius:16px;padding:18px;text-align:center;">
-          <img src="logo.png" alt="EW" onerror="this.style.display='none'" style="width:54px;height:54px;border-radius:12px;margin:0 auto 10px;display:block;border:1.5px solid #ef4444;object-fit:cover;" />
-          <h3 style="margin:0 0 6px;">${remote.title || "Update Available"}</h3>
-          <div style="font-size:12px;color:#b3a4d6;margin-bottom:10px;">Version ${remote.versionName || remote.versionCode}</div>
-          <p style="font-size:13px;color:#e2d9fa;margin:0 0 14px;">${remote.notes || "New features & bug fixes available."}</p>
-          <a href="${remote.apkUrl}" target="_blank" rel="noopener"
-             style="display:block;text-decoration:none;background:linear-gradient(135deg,#ef4444,#dc2626);color:#fff;font-weight:800;padding:12px;border-radius:10px;">
-            Start Update (Download APK)
-          </a>
-          ${
-            remote.forceUpdate
-              ? ""
-              : `<button onclick="document.getElementById('ewUpdateModal').remove()"
-                  style="margin-top:8px;width:100%;background:transparent;color:#cfc4ea;border:1px solid #33195c;padding:10px;border-radius:10px;font-weight:700;cursor:pointer;">
-                  Later
-                </button>`
+        const origEnter = window.enterApp;
+        window.enterApp = function () {
+          if (authMode !== "login") {
+            setMode("login");
+            return alert("पहले अपना Username/Mobile/Email और Password डालें।");
           }
-        </div>
-      `;
-      document.body.appendChild(modal);
-    }
+          const id = (document.getElementById("lId")?.value || "").trim().toLowerCase();
+          const pw = document.getElementById("rPw")?.value || "";
+          if (!id || !pw) return alert("ID और Password दोनों डालें।");
 
-    window.addEventListener("DOMContentLoaded", () => {
-      ensureLoginUi();
-      applyEwOverrides();
-      setInterval(applyEwOverrides, 600);
-      checkAppUpdate();
-    });
-  })();
-</script>
+          const users = readUsers();
+          const found = Object.values(users).find(
+            u => (u.un === id || u.em === id || u.mob === id) && u.pw === pw
+          );
+          if (!found) return alert("अकाउंट नहीं मिला या Password गलत है। पहले NEW SIGNUP करें।");
 
+          localStorage.setItem(SESSION_KEY, found.un);
+          if (typeof state === "object" && state) {
+            state.user = found.un;
+            state.email = found.em;
+            if (typeof save === "function") save();
+          }
+          if (typeof origEnter === "function") origEnter();
+          else {
+            document.getElementById("scr-register").style.display = "none";
+            document.getElementById("mainShell").style.display = "block";
+          }
+        };
+      }
+
+      window.addEventListener("DOMContentLoaded", () => {
+        ensureLoginUi();
+        applyEwOverrides();
+        setInterval(applyEwOverrides, 600);
+      });
+    })();
+  </script>
 </body>
 </html>
