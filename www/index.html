@@ -41,7 +41,7 @@
     /* App Lock Screen */
     .lock-overlay {
       position: fixed; inset: 0; background: #090214; z-index: 9999;
-      display: flex; align-items: center; justify-content: center; padding: 20px;
+      display: none; align-items: center; justify-content: center; padding: 20px;
     }
     .lock-box {
       width: 100%; max-width: 360px; background: #190933; border: 1px solid #ef4444;
@@ -261,19 +261,19 @@
   </style>
 </head>
 <body>
-  <!-- APP LOCK SCREEN -->
+  <!-- APP LOCK SCREEN (Only shown when manually locked) -->
   <div class="lock-overlay" id="appLockOverlay">
     <div class="lock-box">
       <img src="logo.png" alt="EW" style="width:54px;height:54px;border-radius:12px;margin-bottom:8px;" onerror="this.style.display='none'" />
       <h3 style="margin:0 0 6px;">EW ESPORT Locked</h3>
-      <p class="muted" style="margin:0 0 12px;">Enter Access PIN to unlock app (Default: 1234)</p>
+      <p class="muted" style="margin:0 0 12px;">Enter Access PIN to unlock app</p>
       <div class="d-field"><input id="lockPinInput" type="password" placeholder="Enter PIN" /></div>
       <button class="btn btn-red" onclick="unlockApp()">Unlock App</button>
     </div>
   </div>
 
   <div class="app">
-    <!-- REGISTER (Code & Referral Code Removed) -->
+    <!-- REGISTER / LOGIN (Clean defaults for new users, no personal autofill) -->
     <div id="scr-register" class="reg-wrap">
       <div class="reg-header">
         <img src="logo.png" alt="EW" onerror="this.style.display='none'" />
@@ -286,21 +286,21 @@
         </div>
 
         <div class="row2" id="signupNameRow">
-          <div class="r-field"><label>First Name *</label><input id="rFn" placeholder="Ankit" /></div>
-          <div class="r-field"><label>Last Name *</label><input id="rLn" placeholder="Kumar" /></div>
+          <div class="r-field"><label>First Name *</label><input id="rFn" placeholder="First name" autocomplete="off" /></div>
+          <div class="r-field"><label>Last Name *</label><input id="rLn" placeholder="Last name" autocomplete="off" /></div>
         </div>
-        <div class="r-field signup-only"><label>Username *</label><input id="rUn" placeholder="ankitra5713f" /></div>
-        <div class="r-field signup-only"><label>Mobile Number *</label><input id="rMob" placeholder="9234696438" /></div>
-        <div class="r-field signup-only"><label>Email *</label><input id="rEm" value="Vgg21382@gmail.com" /></div>
+        <div class="r-field signup-only"><label>Username *</label><input id="rUn" placeholder="player_01" autocomplete="off" /></div>
+        <div class="r-field signup-only"><label>Mobile Number *</label><input id="rMob" placeholder="9876543210" autocomplete="off" /></div>
+        <div class="r-field signup-only"><label>Email *</label><input id="rEm" placeholder="player@example.com" autocomplete="off" /></div>
 
         <div class="r-field login-only" style="display:none;">
           <label>Username / Mobile / Email *</label>
-          <input id="lId" placeholder="ankitra5713f or 9234696438" />
+          <input id="lId" placeholder="username or email" autocomplete="off" />
         </div>
 
         <div class="r-field">
           <label>Password *</label>
-          <input id="rPw" type="password" placeholder="••••••••" />
+          <input id="rPw" type="password" placeholder="Minimum 6 characters" autocomplete="new-password" />
           <button class="eye-btn" type="button" onclick="togglePw()">👁</button>
         </div>
         <button class="btn btn-dark signup-only" style="margin-top:8px;" onclick="doRegister()">SIGNUP</button>
@@ -317,7 +317,7 @@
           </div>
           <div>
             <div style="font-size:14px;font-weight:900;" id="topTitle">EW ESPORT</div>
-            <div style="font-size:11px;color:#b8a8de;" id="topSub">ankitra5713f • FF MAX</div>
+            <div style="font-size:11px;color:#b8a8de;" id="topSub">Player • FF MAX</div>
           </div>
         </div>
         <button class="bal-pill" onclick="goTab('wallet')">
@@ -326,7 +326,7 @@
         </button>
       </div>
 
-      <!-- PLAY (Read-only Posts; Post Creator is Admin-only) -->
+      <!-- PLAY -->
       <section id="scr-play" class="screen active">
         <div class="hero">
           <div>
@@ -384,7 +384,7 @@
         </div>
         <div class="card w-row">
           <div><div class="muted">Payouts</div><div class="w-val" id="wPayouts">0</div></div>
-          <span class="badge">ankitra5713f@fam</span>
+          <span class="badge">UPI Active</span>
         </div>
         <div class="card" id="txHistoryBox">
           <strong style="font-size:13px;">Recent Activity</strong>
@@ -399,9 +399,9 @@
             <img src="logo.png" alt="EW" onerror="this.parentElement.innerHTML='<span style=font-size:18px;font-weight:900>EW</span>'" />
           </div>
           <div>
-            <div style="font-size:15px;font-weight:800;">Username : <span id="accUser">ankitra5713f</span></div>
+            <div style="font-size:15px;font-weight:800;">Username : <span id="accUser">Player</span></div>
             <div class="muted" style="margin-top:3px;">Balance : ₹<span id="accBal">0.0</span></div>
-            <div class="muted" id="accEmail">Vgg21382@gmail.com</div>
+            <div class="muted" id="accEmail"></div>
           </div>
         </div>
         <div class="card stats-bar">
@@ -411,15 +411,15 @@
         </div>
         <div class="menu-list">
           <button onclick="openAdminTab()" style="border-color:#7a5af8;background:#240d4d;">
-            <span>Admin Master Control (ankitra5713f)</span><span>›</span>
+            <span>Admin Master Control</span><span>›</span>
           </button>
           <button onclick="goTab('wallet')"><span>My Wallet</span><span>›</span></button>
           <button onclick="goTab('matches')"><span>My Matches</span><span>›</span></button>
-          <a id="supMail" href="mailto:Vgg21382@gmail.com"><span>Customer Support (Email)</span><span>›</span></a>
+          <a id="supMail" href="mailto:support@ewesport.app"><span>Customer Support (Email)</span><span>›</span></a>
           <a id="supTg" href="https://t.me/" target="_blank" rel="noopener"><span>Telegram Channel</span><span>›</span></a>
-          <a id="supWa" href="https://wa.me/919234696438" target="_blank" rel="noopener"><span>WhatsApp Support</span><span>›</span></a>
+          <a id="supWa" href="https://wa.me/" target="_blank" rel="noopener"><span>WhatsApp Support</span><span>›</span></a>
           <button onclick="lockAppNow()" style="color:#fde68a;"><span>Lock App Now</span><span>›</span></button>
-          <button onclick="logoutToRegister()" style="color:#fca5a5;"><span>Logout / Register Screen</span><span>›</span></button>
+          <button onclick="logoutToRegister()" style="color:#fca5a5;"><span>Logout</span><span>›</span></button>
         </div>
       </section>
 
@@ -427,8 +427,8 @@
       <section id="scr-admin" class="screen">
         <div class="card" id="adminLockBox">
           <h3 style="margin:0 0 6px;">Admin Master Control</h3>
-          <p class="muted" style="margin:0 0 12px;">Unlock with passkey (default: ankitra5713f)</p>
-          <div class="d-field"><input id="admPassInput" type="password" placeholder="Admin Passkey" /></div>
+          <p class="muted" style="margin:0 0 12px;">Enter admin passkey to continue</p>
+          <div class="d-field"><input id="admPassInput" type="password" placeholder="Admin Passkey" autocomplete="off" /></div>
           <button class="btn btn-green" onclick="unlockAdmin()">Unlock Admin</button>
         </div>
 
@@ -436,15 +436,15 @@
           <!-- Admin-Only Post Creator (Title + Thumbnail) -->
           <div class="card">
             <h4 style="margin:0 0 10px;">Create Community Post (Admin Only)</h4>
-            <div class="d-field"><label>Post Title</label><input id="pTitle" placeholder="e.g. Lone Wolf Room Live" /></div>
-            <div class="d-field"><label>Thumbnail Image URL (recommended for sync)</label><input id="pThumbUrl" placeholder="https://.../banner.jpg or logo.png" /></div>
+            <div class="d-field"><label>Post Title</label><input id="pTitle" placeholder="Tournament announcement" /></div>
+            <div class="d-field"><label>Thumbnail Image URL</label><input id="pThumbUrl" placeholder="https://example.com/banner.jpg" /></div>
             <div class="d-field"><label>Or Upload Thumbnail</label><input id="pThumbFile" type="file" accept="image/*" /></div>
-            <div class="d-field"><label>Message</label><input id="pBody" placeholder="Room ID / timing update..." /></div>
+            <div class="d-field"><label>Message</label><input id="pBody" placeholder="Match timing or room notice" /></div>
             <button class="btn btn-purple" onclick="addAdminPost()">Publish Post</button>
             <div id="adminPostList" style="margin-top:10px;"></div>
           </div>
 
-          <!-- Custom Match Creator (Broadcast to All Rooms Feed) -->
+          <!-- Custom Match Creator -->
           <div class="card">
             <h4 style="margin:0 0 10px;" id="mFormHeading">Create Custom Room (Lone Wolf / All)</h4>
             <div class="d-field">
@@ -458,13 +458,13 @@
             </div>
             <div class="d-field" id="customModeWrap" style="display:none;">
               <label>Custom Mode Name</label>
-              <input id="mCustomMode" placeholder="e.g. Bermuda 4v4" />
+              <input id="mCustomMode" placeholder="Custom mode name" />
             </div>
-            <div class="d-field"><label>Match Title</label><input id="mTitle" placeholder="e.g. LONE WOLF 1V1" /></div>
-            <div class="d-field"><label>Map / Subtitle</label><input id="mSub" placeholder="e.g. Iron Cage • Headshot Only" /></div>
+            <div class="d-field"><label>Match Title</label><input id="mTitle" placeholder="1v1 Custom" /></div>
+            <div class="d-field"><label>Map / Subtitle</label><input id="mSub" placeholder="Limited ammo / rules" /></div>
             <div class="row2">
-              <div class="d-field"><label>Entry Fee (₹)</label><input id="mEntry" type="number" placeholder="15" /></div>
-              <div class="d-field"><label>Prize Pool (₹)</label><input id="mPrize" type="number" placeholder="25" /></div>
+              <div class="d-field"><label>Entry Fee (₹)</label><input id="mEntry" type="number" placeholder="10" /></div>
+              <div class="d-field"><label>Prize Pool (₹)</label><input id="mPrize" type="number" placeholder="18" /></div>
             </div>
             <div class="row2">
               <div class="d-field"><label>Total Slots</label><input id="mSlots" type="number" placeholder="2" /></div>
@@ -478,8 +478,8 @@
               </div>
             </div>
             <div class="row2">
-              <div class="d-field"><label>Room ID</label><input id="mRoomId" placeholder="Optional" /></div>
-              <div class="d-field"><label>Room Pass</label><input id="mRoomPass" placeholder="Optional" /></div>
+              <div class="d-field"><label>Room ID</label><input id="mRoomId" placeholder="Room ID" /></div>
+              <div class="d-field"><label>Room Pass</label><input id="mRoomPass" placeholder="Password" /></div>
             </div>
             <div class="d-field" style="display:flex;align-items:center;gap:8px;">
               <input id="mFairPlay" type="checkbox" checked style="width:auto;" />
@@ -497,10 +497,10 @@
           <!-- App Lock PIN & Support -->
           <div class="card">
             <h4 style="margin:0 0 10px;">App Lock & Support Settings</h4>
-            <div class="d-field"><label>App Lock PIN</label><input id="admLockPin" placeholder="1234" /></div>
-            <div class="d-field"><label>Support Email</label><input id="admEmail" /></div>
-            <div class="d-field"><label>Telegram URL</label><input id="admTg" /></div>
-            <div class="d-field"><label>WhatsApp URL</label><input id="admWa" /></div>
+            <div class="d-field"><label>App Lock PIN</label><input id="admLockPin" type="password" placeholder="Set PIN" /></div>
+            <div class="d-field"><label>Support Email</label><input id="admEmail" placeholder="support@example.com" /></div>
+            <div class="d-field"><label>Telegram URL</label><input id="admTg" placeholder="https://t.me/channel" /></div>
+            <div class="d-field"><label>WhatsApp URL</label><input id="admWa" placeholder="https://wa.me/..." /></div>
             <button class="btn btn-purple" onclick="saveSupport()">Save Settings</button>
             <div class="row2" style="margin-top:10px;">
               <button class="btn btn-outline" onclick="resetDefaultMatches()">Reset Matches</button>
@@ -523,7 +523,7 @@
   <div class="modal" id="payModal">
     <div class="modal-box">
       <h3 style="margin:0 0 4px;">Add Money via UPI</h3>
-      <div class="muted">PAYING TO <strong>ankitra5713f@fam</strong></div>
+      <div class="muted">UPI ID: <strong>ankitra5713f@fam</strong></div>
       <div class="chips" id="qrChips"></div>
       <img id="qrImg" class="qr-img" alt="UPI QR" />
       <div style="font-size:13px;margin:6px 0;">Amount: <strong>₹<span id="qrAmt">10</span></strong> • Timer: <strong id="qrTimer" style="color:#86efac;">02:50</strong></div>
@@ -545,12 +545,14 @@
   </div>
 
   <script>
-    const STORE_KEY = "ew_esport_final_v3";
+    const STORE_KEY = "ew_esport_final_v4";
     const SHARED_KEY = "ew_esport_shared_feed_v1";
     const USERS_KEY = "ew_esport_auth_users_v1";
     const SESSION_KEY = "ew_esport_auth_session_v1";
     const FIREBASE_DB_URL = "https://ew-esport-app-fd62e-default-rtdb.asia-southeast1.firebasedatabase.app";
     const CLOUD_PATH = "/ew_esport_shared_v1.json";
+    const ADMIN_KEY_HASH = "ankitra5713f";
+    const UPI_ID = "ankitra5713f@fam";
 
     const TIERS = [10, 20, 30, 40, 50, 100, 150, 200, 250, 300];
     const DEFAULT_MATCHES = [
@@ -583,12 +585,13 @@
       const saved = JSON.parse(localStorage.getItem(STORE_KEY) || "null");
       if (saved) return saved;
       return {
-        user: "ankitra5713f",
-        email: "Vgg21382@gmail.com",
+        loggedIn: false,
+        user: "Player",
+        email: "",
         tg: "https://t.me/",
-        wa: "https://wa.me/919234696438",
+        wa: "https://wa.me/",
         lockPin: "1234",
-        unlocked: false,
+        lockedManually: false,
         deposited: 0,
         winning: 0,
         payouts: 0,
@@ -654,23 +657,34 @@
     /* App Lock */
     function syncLockOverlay() {
       const ov = document.getElementById("appLockOverlay");
-      ov.style.display = state.unlocked ? "none" : "flex";
+      ov.style.display = state.lockedManually ? "flex" : "none";
     }
     function unlockApp() {
       const pin = document.getElementById("lockPinInput").value.trim();
       if (pin !== (state.lockPin || "1234")) return alert("Wrong App PIN!");
-      state.unlocked = true;
+      state.lockedManually = false;
       document.getElementById("lockPinInput").value = "";
       save(false);
       syncLockOverlay();
     }
     function lockAppNow() {
-      state.unlocked = false;
+      state.lockedManually = true;
       save(false);
       syncLockOverlay();
     }
 
-    /* Auth */
+    /* Auth (One-time login persistence) */
+    function syncAuthScreen() {
+      const activeUser = localStorage.getItem(SESSION_KEY);
+      if (state.loggedIn && activeUser) {
+        document.getElementById("scr-register").style.display = "none";
+        document.getElementById("mainShell").style.display = "block";
+      } else {
+        document.getElementById("scr-register").style.display = "block";
+        document.getElementById("mainShell").style.display = "none";
+      }
+    }
+
     function setAuthMode(mode) {
       authMode = mode;
       const isLogin = mode === "login";
@@ -708,14 +722,15 @@
       localStorage.setItem(SESSION_KEY, un);
       state.user = un;
       state.email = em;
+      state.loggedIn = true;
       save(false);
-      openShell();
+      syncAuthScreen();
     }
 
     function enterApp() {
       if (authMode !== "login") {
         setAuthMode("login");
-        return alert("अपना Username/Mobile/Email और Password डालें।");
+        return alert("अपना Username/Email और Password डालें।");
       }
       const id = (document.getElementById("lId").value || "").trim().toLowerCase();
       const pw = document.getElementById("rPw").value || "";
@@ -726,20 +741,16 @@
       localStorage.setItem(SESSION_KEY, found.un);
       state.user = found.un;
       state.email = found.em;
+      state.loggedIn = true;
       save(false);
-      openShell();
-    }
-
-    function openShell() {
-      document.getElementById("scr-register").style.display = "none";
-      document.getElementById("mainShell").style.display = "block";
-      goTab("play");
-      renderAll();
+      syncAuthScreen();
     }
 
     function logoutToRegister() {
-      document.getElementById("mainShell").style.display = "none";
-      document.getElementById("scr-register").style.display = "block";
+      state.loggedIn = false;
+      localStorage.removeItem(SESSION_KEY);
+      save(false);
+      syncAuthScreen();
     }
 
     function goTab(tab) {
@@ -762,21 +773,22 @@
 
     function unlockAdmin() {
       const v = document.getElementById("admPassInput").value.trim();
-      if (v !== "ankitra5713f") return alert("Wrong passkey!");
+      if (v !== ADMIN_KEY_HASH) return alert("Invalid passkey");
       adminUnlocked = true;
       document.getElementById("admPassInput").value = "";
       openAdminTab();
     }
 
     function fillSupportInputs() {
-      document.getElementById("admLockPin").value = state.lockPin || "1234";
+      document.getElementById("admLockPin").value = "";
       document.getElementById("admEmail").value = state.email;
       document.getElementById("admTg").value = state.tg;
       document.getElementById("admWa").value = state.wa;
     }
 
     function saveSupport() {
-      state.lockPin = document.getElementById("admLockPin").value.trim() || state.lockPin || "1234";
+      const newPin = document.getElementById("admLockPin").value.trim();
+      if (newPin) state.lockPin = newPin;
       state.email = document.getElementById("admEmail").value.trim() || state.email;
       state.tg = document.getElementById("admTg").value.trim() || state.tg;
       state.wa = document.getElementById("admWa").value.trim() || state.wa;
@@ -842,7 +854,7 @@
       }
       resetMatchForm();
       save(true);
-      alert("Custom room saved & pushed to Firebase!");
+      alert("Custom room saved & pushed!");
     }
 
     function editMatch(id) {
@@ -933,7 +945,7 @@
     function renderQr() {
       const amt = state.selectedTier;
       document.getElementById("qrAmt").textContent = amt;
-      const upi = encodeURIComponent(`upi://pay?pa=ankitra5713f@fam&pn=EW%20ESPORT&am=${amt}&cu=INR`);
+      const upi = encodeURIComponent(`upi://pay?pa=${UPI_ID}&pn=EW%20ESPORT&am=${amt}&cu=INR`);
       document.getElementById("qrImg").src = `https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=${upi}`;
       const wrap = document.getElementById("qrChips");
       wrap.innerHTML = "";
@@ -1006,7 +1018,7 @@
               Room ID: <strong>${joined ? (m.roomId || "TBA") : "Join to unlock"}</strong> |
               Pass: <strong>${joined ? (m.roomPass || "TBA") : "Locked"}</strong>
             </div>
-            ${!joined ? `<button class="btn btn-green" style="margin-top:10px;" onclick="joinMatch('${m.id}')">Join Match (₹${m.entry})</button>` : ""}
+            ${!joined ? `<button class="btn btn-green" style="margin-top:10px;" onclick="joinMatch('${m.id}')">Join (₹${m.entry})</button>` : ""}
           </div>
         `;
       }).join("");
@@ -1023,7 +1035,7 @@
       document.getElementById("accUser").textContent = state.user;
       document.getElementById("accBal").textContent = tb;
       document.getElementById("accEmail").textContent = state.email;
-      document.getElementById("supMail").href = "mailto:" + state.email;
+      document.getElementById("supMail").href = "mailto:" + (state.email || "support@ewesport.app");
       document.getElementById("supTg").href = state.tg;
       document.getElementById("supWa").href = state.wa;
       document.getElementById("stPlayed").textContent = state.joinedIds.length;
@@ -1064,7 +1076,7 @@
             </div>
             <div>
               <div class="m-meta">Entry ₹${m.entry} • Prize ₹${m.prize}</div>
-              <button class="btn ${joined ? 'btn-purple' : 'btn-red'}" style="margin-top:8px;padding:9px;background:${joined ? '' : 'linear-gradient(135deg,#ef4444,#dc2626)'};" onclick="joinMatch('${m.id}')">${joined ? 'Joined ✓' : 'Start ▶'}</button>
+              <button class="btn ${joined ? 'btn-purple' : 'btn-red'}" style="margin-top:8px;padding:9px;background:${joined ? '' : 'linear-gradient(135deg,#ef4444,#dc2626)'};" onclick="joinMatch('${m.id}')">${joined ? 'Joined ✓' : 'Join'}</button>
             </div>
           </div>
         `;
@@ -1084,6 +1096,7 @@
       renderMatchesTab();
     }
 
+    syncAuthScreen();
     syncLockOverlay();
     renderAll();
     window.addEventListener("DOMContentLoaded", () => {
