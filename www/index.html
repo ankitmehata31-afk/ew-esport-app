@@ -38,7 +38,6 @@
       padding-bottom: 76px;
       overflow-x: hidden;
     }
-    /* App Lock Screen */
     .lock-overlay {
       position: fixed; inset: 0; background: #090214; z-index: 9999;
       display: none; align-items: center; justify-content: center; padding: 20px;
@@ -47,7 +46,6 @@
       width: 100%; max-width: 360px; background: #190933; border: 1px solid #ef4444;
       border-radius: 16px; padding: 22px; text-align: center;
     }
-    /* Register Screen */
     .reg-wrap {
       min-height: 100vh;
       background: #f8f7fc;
@@ -88,7 +86,6 @@
     .btn-red { background: var(--red); color: #fff; }
     .btn-outline { background: transparent; color: #fff; border: 1px solid var(--border); }
 
-    /* Main Dark Topbar */
     .topbar {
       background: var(--header);
       padding: 12px 14px;
@@ -143,7 +140,6 @@
     .section-title { display: flex; align-items: center; justify-content: space-between; margin: 14px 0 8px; }
     .section-title h4 { margin: 0; font-size: 15px; }
 
-    /* Post Cards */
     .post-card {
       border: 1px solid var(--border);
       background: #120626;
@@ -155,7 +151,6 @@
     .post-body { padding: 10px 12px; }
     .post-title { font-size: 13px; font-weight: 800; margin: 0 0 4px; }
 
-    /* Filter Pills */
     .pills { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 6px; margin-bottom: 10px; scrollbar-width: none; }
     .pills::-webkit-scrollbar { display: none; }
     .pill-btn {
@@ -165,7 +160,6 @@
     }
     .pill-btn.active { background: var(--accent); color: #fff; border-color: var(--accent); }
 
-    /* Tournament Cards */
     .match-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
     .m-card {
       background: linear-gradient(180deg, #260d4c, #170630);
@@ -177,6 +171,11 @@
       justify-content: space-between;
       gap: 8px;
     }
+    .m-top { display: flex; align-items: center; gap: 8px; }
+    .m-logo {
+      width: 34px; height: 34px; border-radius: 8px; object-fit: cover;
+      border: 1px solid #53308f; background: #0f0422; flex-shrink: 0;
+    }
     .badge {
       display: inline-block; font-size: 10px; font-weight: 800;
       padding: 3px 8px; border-radius: 999px; background: rgba(122,90,248,0.22); color: #d8cbff; width: fit-content;
@@ -186,7 +185,6 @@
     .m-sub { font-size: 11px; color: var(--muted); margin: 0; }
     .m-meta { font-size: 11px; color: #e2d9fa; font-weight: 700; }
 
-    /* Quick Icons */
     .quick-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin: 14px 0; text-align: center; }
     .q-item { cursor: pointer; }
     .q-icon {
@@ -196,12 +194,10 @@
     }
     .q-item span { font-size: 11px; color: #ddd2f7; font-weight: 600; }
 
-    /* Wallet Cards */
     .w-row { display: flex; align-items: center; justify-content: space-between; }
     .w-val { font-size: 26px; font-weight: 900; margin-top: 4px; }
     .w-btn { border: 0; border-radius: 8px; padding: 10px 14px; font-size: 12px; font-weight: 800; color: #fff; cursor: pointer; }
 
-    /* Account Menu */
     .stats-bar { display: grid; grid-template-columns: repeat(3, 1fr); text-align: center; gap: 6px; }
     .stats-bar strong { display: block; font-size: 18px; }
     .stats-bar span { font-size: 11px; color: var(--muted); }
@@ -212,7 +208,6 @@
       font-size: 14px; font-weight: 700; text-decoration: none; cursor: pointer;
     }
 
-    /* Dark Form Inputs */
     .d-field { margin-bottom: 10px; }
     .d-field label { display: block; font-size: 11px; color: var(--muted); margin-bottom: 4px; font-weight: 700; }
     .d-field input, .d-field select {
@@ -220,7 +215,6 @@
       border-radius: 9px; padding: 9px 11px; font-size: 13px; outline: none;
     }
 
-    /* Tabs */
     .tabs3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 12px; }
     .tab-b {
       background: var(--bg-card); color: var(--muted); border: 1px solid var(--border);
@@ -228,7 +222,11 @@
     }
     .tab-b.active { background: var(--accent); color: #fff; border-color: var(--accent); }
 
-    /* Bottom Nav */
+    .user-row {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 8px 0; border-bottom: 1px solid var(--border); font-size: 12px;
+    }
+
     .bottom-nav {
       position: fixed; bottom: 0; width: 100%; max-width: 430px;
       background: #14052b; border-top: 1px solid var(--border);
@@ -241,7 +239,6 @@
     .nav-btn.active { color: #ff5b8c; }
     .nav-btn .ico { font-size: 18px; }
 
-    /* Modal */
     .modal {
       position: fixed; inset: 0; background: rgba(0,0,0,0.78);
       display: none; align-items: center; justify-content: center; padding: 16px; z-index: 100;
@@ -261,7 +258,6 @@
   </style>
 </head>
 <body>
-  <!-- APP LOCK SCREEN (Only shown when manually locked) -->
   <div class="lock-overlay" id="appLockOverlay">
     <div class="lock-box">
       <img src="logo.png" alt="EW" style="width:54px;height:54px;border-radius:12px;margin-bottom:8px;" onerror="this.style.display='none'" />
@@ -273,7 +269,6 @@
   </div>
 
   <div class="app">
-    <!-- REGISTER / LOGIN (Clean defaults for new users, no personal autofill) -->
     <div id="scr-register" class="reg-wrap">
       <div class="reg-header">
         <img src="logo.png" alt="EW" onerror="this.style.display='none'" />
@@ -284,7 +279,6 @@
           <button type="button" id="tabSignup" class="btn btn-dark" style="padding:10px;" onclick="setAuthMode('signup')">NEW SIGNUP</button>
           <button type="button" id="tabLogin" class="btn btn-outline" style="padding:10px;color:#161026;border-color:#2b2140;" onclick="setAuthMode('login')">LOGIN</button>
         </div>
-
         <div class="row2" id="signupNameRow">
           <div class="r-field"><label>First Name *</label><input id="rFn" placeholder="First name" autocomplete="off" /></div>
           <div class="r-field"><label>Last Name *</label><input id="rLn" placeholder="Last name" autocomplete="off" /></div>
@@ -292,12 +286,10 @@
         <div class="r-field signup-only"><label>Username *</label><input id="rUn" placeholder="player_01" autocomplete="off" /></div>
         <div class="r-field signup-only"><label>Mobile Number *</label><input id="rMob" placeholder="9876543210" autocomplete="off" /></div>
         <div class="r-field signup-only"><label>Email *</label><input id="rEm" placeholder="player@example.com" autocomplete="off" /></div>
-
         <div class="r-field login-only" style="display:none;">
           <label>Username / Mobile / Email *</label>
           <input id="lId" placeholder="username or email" autocomplete="off" />
         </div>
-
         <div class="r-field">
           <label>Password *</label>
           <input id="rPw" type="password" placeholder="Minimum 6 characters" autocomplete="new-password" />
@@ -308,7 +300,6 @@
       </div>
     </div>
 
-    <!-- MAIN APP SHELL -->
     <div id="mainShell" style="display:none;">
       <div class="topbar">
         <div class="brand">
@@ -326,7 +317,6 @@
         </button>
       </div>
 
-      <!-- PLAY -->
       <section id="scr-play" class="screen active">
         <div class="hero">
           <div>
@@ -340,13 +330,9 @@
           <h4>Our Main Community Channel</h4>
           <span class="badge" onclick="goTab('matches')" style="cursor:pointer;">Matches</span>
         </div>
-        <div class="card">
-          <div id="postList"></div>
-        </div>
+        <div class="card"><div id="postList"></div></div>
 
-        <div class="section-title">
-          <h4>Featured Tournaments</h4>
-        </div>
+        <div class="section-title"><h4>Featured Tournaments</h4></div>
         <div class="pills" id="modePills"></div>
         <div class="match-grid" id="playMatches"></div>
 
@@ -358,7 +344,6 @@
         </div>
       </section>
 
-      <!-- MATCHES -->
       <section id="scr-matches" class="screen">
         <div class="tabs3">
           <button class="tab-b active" onclick="setMatchFilter(this,'UPCOMING')">UPCOMING</button>
@@ -368,7 +353,6 @@
         <div id="myMatchesList"></div>
       </section>
 
-      <!-- WALLET -->
       <section id="scr-wallet" class="screen">
         <div class="card w-row">
           <div><div class="muted">Total Balance</div><div class="w-val">₹<span id="wTotal">0.0</span></div></div>
@@ -392,7 +376,6 @@
         </div>
       </section>
 
-      <!-- ACCOUNT / ME -->
       <section id="scr-account" class="screen">
         <div class="card" style="display:flex;align-items:center;gap:14px;">
           <div class="avatar-lg">
@@ -423,7 +406,6 @@
         </div>
       </section>
 
-      <!-- ADMIN MASTER CONTROL -->
       <section id="scr-admin" class="screen">
         <div class="card" id="adminLockBox">
           <h3 style="margin:0 0 6px;">Admin Master Control</h3>
@@ -433,7 +415,11 @@
         </div>
 
         <div id="adminPanelBody" style="display:none;">
-          <!-- Admin-Only Post Creator (Title + Thumbnail) -->
+          <div class="card">
+            <h4 style="margin:0 0 10px;">Pending UTR Verification Queue</h4>
+            <div id="adminUtrQueue" class="muted">No pending UTR requests.</div>
+          </div>
+
           <div class="card">
             <h4 style="margin:0 0 10px;">Create Community Post (Admin Only)</h4>
             <div class="d-field"><label>Post Title</label><input id="pTitle" placeholder="Tournament announcement" /></div>
@@ -444,7 +430,6 @@
             <div id="adminPostList" style="margin-top:10px;"></div>
           </div>
 
-          <!-- Custom Match Creator -->
           <div class="card">
             <h4 style="margin:0 0 10px;" id="mFormHeading">Create Custom Room (Lone Wolf / All)</h4>
             <div class="d-field">
@@ -462,6 +447,8 @@
             </div>
             <div class="d-field"><label>Match Title</label><input id="mTitle" placeholder="1v1 Custom" /></div>
             <div class="d-field"><label>Map / Subtitle</label><input id="mSub" placeholder="Limited ammo / rules" /></div>
+            <div class="d-field"><label>Match Logo URL</label><input id="mLogoUrl" placeholder="logo.png or https://..." /></div>
+            <div class="d-field"><label>Or Upload Match Logo</label><input id="mLogoFile" type="file" accept="image/*" /></div>
             <div class="row2">
               <div class="d-field"><label>Entry Fee (₹)</label><input id="mEntry" type="number" placeholder="10" /></div>
               <div class="d-field"><label>Prize Pool (₹)</label><input id="mPrize" type="number" placeholder="18" /></div>
@@ -494,7 +481,6 @@
             <div id="adminMatchList"></div>
           </div>
 
-          <!-- App Lock PIN & Support -->
           <div class="card">
             <h4 style="margin:0 0 10px;">App Lock & Support Settings</h4>
             <div class="d-field"><label>App Lock PIN</label><input id="admLockPin" type="password" placeholder="Set PIN" /></div>
@@ -505,6 +491,41 @@
             <div class="row2" style="margin-top:10px;">
               <button class="btn btn-outline" onclick="resetDefaultMatches()">Reset Matches</button>
               <button class="btn btn-red" onclick="resetDemoData()">Reset Demo Data</button>
+            </div>
+          </div>
+
+          <!-- Admin-Only Users Overview & Manual Wallet Credit -->
+          <div class="card" id="adminUsersSection" style="display:none;">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+              <h4 style="margin:0;">Users & Manual Balance</h4>
+              <span class="badge fp" id="totalUsersBadge">0 Users</span>
+            </div>
+
+            <div class="d-field">
+              <label>Select / Type Username</label>
+              <input id="creditUsernameInput" list="knownUsernamesList" placeholder="e.g. player_01" />
+              <datalist id="knownUsernamesList"></datalist>
+            </div>
+
+            <div class="row2">
+              <div class="d-field">
+                <label>Wallet Type</label>
+                <select id="creditWalletType">
+                  <option value="winning">Winning (₹)</option>
+                  <option value="deposited">Deposited (₹)</option>
+                </select>
+              </div>
+              <div class="d-field">
+                <label>Amount (₹)</label>
+                <input id="creditAmountInput" type="number" min="1" step="0.01" placeholder="e.g. 500" />
+              </div>
+            </div>
+
+            <button class="btn btn-green" onclick="creditUserByUsername()">Credit Money to User</button>
+
+            <div style="margin-top:12px;">
+              <div class="muted" style="margin-bottom:6px;">Registered Usernames</div>
+              <div id="adminUsersList" class="muted">No users registered yet.</div>
             </div>
           </div>
         </div>
@@ -519,7 +540,6 @@
     </div>
   </div>
 
-  <!-- ADD MONEY QR MODAL -->
   <div class="modal" id="payModal">
     <div class="modal-box">
       <h3 style="margin:0 0 4px;">Add Money via UPI</h3>
@@ -527,13 +547,12 @@
       <div class="chips" id="qrChips"></div>
       <img id="qrImg" class="qr-img" alt="UPI QR" />
       <div style="font-size:13px;margin:6px 0;">Amount: <strong>₹<span id="qrAmt">10</span></strong> • Timer: <strong id="qrTimer" style="color:#86efac;">02:50</strong></div>
-      <div class="d-field"><input id="utrBox" placeholder="Enter 12-digit UTR number" /></div>
-      <button class="btn btn-green" onclick="confirmDeposit()">Verify & Credit</button>
+      <div class="d-field"><input id="utrBox" inputmode="numeric" maxlength="12" placeholder="Enter exact 12-digit UTR number" /></div>
+      <button class="btn btn-green" onclick="confirmDeposit()">Submit UTR for Verification</button>
       <button class="btn btn-outline" style="margin-top:8px;" onclick="closePayModal()">Close</button>
     </div>
   </div>
 
-  <!-- WITHDRAW MODAL -->
   <div class="modal" id="wdModal">
     <div class="modal-box">
       <h3 style="margin:0 0 8px;">Withdraw Funds</h3>
@@ -545,8 +564,8 @@
   </div>
 
   <script>
-    const STORE_KEY = "ew_esport_final_v4";
-    const SHARED_KEY = "ew_esport_shared_feed_v1";
+    const STORE_KEY = "ew_esport_final_v5";
+    const SHARED_KEY = "ew_esport_shared_feed_v2";
     const USERS_KEY = "ew_esport_auth_users_v1";
     const SESSION_KEY = "ew_esport_auth_session_v1";
     const FIREBASE_DB_URL = "https://ew-esport-app-fd62e-default-rtdb.asia-southeast1.firebasedatabase.app";
@@ -556,9 +575,9 @@
 
     const TIERS = [10, 20, 30, 40, 50, 100, 150, 200, 250, 300];
     const DEFAULT_MATCHES = [
-      { id: "m1", mode: "Battle Royale", title: "FREE FIRE MAX", sub: "Bermuda • Official Tournament", entry: 10, prize: 180, slots: 48, status: "UPCOMING", fairPlay: true, roomId: "", roomPass: "" },
-      { id: "m2", mode: "Clash Squad", title: "CS 4V4 CUSTOM", sub: "Limited Ammo • Room", entry: 20, prize: 35, slots: 8, status: "UPCOMING", fairPlay: true, roomId: "", roomPass: "" },
-      { id: "m3", mode: "Lone Wolf", title: "LONE WOLF 1V1", sub: "Iron Cage • Headshot / Custom", entry: 15, prize: 25, slots: 2, status: "UPCOMING", fairPlay: true, roomId: "", roomPass: "" }
+      { id: "m1", mode: "Battle Royale", title: "FREE FIRE MAX", sub: "Bermuda • Official Tournament", logo: "logo.png", entry: 10, prize: 180, slots: 48, status: "UPCOMING", fairPlay: true, roomId: "", roomPass: "" },
+      { id: "m2", mode: "Clash Squad", title: "CS 4V4 CUSTOM", sub: "Limited Ammo • Room", logo: "logo.png", entry: 20, prize: 35, slots: 8, status: "UPCOMING", fairPlay: true, roomId: "", roomPass: "" },
+      { id: "m3", mode: "Lone Wolf", title: "LONE WOLF 1V1", sub: "Iron Cage • Headshot / Custom", logo: "logo.png", entry: 15, prize: 25, slots: 2, status: "UPCOMING", fairPlay: true, roomId: "", roomPass: "" }
     ];
     const DEFAULT_POSTS = [
       { id: "p1", title: "Welcome to EW ESPORT", thumb: "logo.png", body: "FairPlay matches daily. Check Room ID inside My Matches." }
@@ -577,9 +596,7 @@
       return init;
     }
 
-    function saveSharedFeed(feed) {
-      localStorage.setItem(SHARED_KEY, JSON.stringify(feed));
-    }
+    function saveSharedFeed(feed) { localStorage.setItem(SHARED_KEY, JSON.stringify(feed)); }
 
     function loadState() {
       const saved = JSON.parse(localStorage.getItem(STORE_KEY) || "null");
@@ -597,12 +614,16 @@
         payouts: 0,
         selectedTier: 10,
         joinedIds: [],
+        usedUtrs: [],
+        pendingUtrs: [],
+        appliedCreditIds: [],
         tx: []
       };
     }
 
     let state = loadState();
     let shared = loadSharedFeed();
+    let cloudUsers = {};
     let authMode = "signup";
     let activeModeFilter = "All";
     let activeMatchTab = "UPCOMING";
@@ -614,8 +635,103 @@
       try { return JSON.parse(localStorage.getItem(USERS_KEY) || "{}"); }
       catch { return {}; }
     }
-    function writeUsers(u) {
-      localStorage.setItem(USERS_KEY, JSON.stringify(u));
+    function writeUsers(u) { localStorage.setItem(USERS_KEY, JSON.stringify(u)); }
+
+    function getMergedUsers() {
+      const localUsers = readUsers();
+      const merged = {};
+      Object.entries(cloudUsers || {}).forEach(([k, v]) => {
+        if (v && typeof v === "object") merged[k.toLowerCase()] = { ...v, un: (v.un || k).toLowerCase() };
+      });
+      Object.entries(localUsers || {}).forEach(([k, v]) => {
+        if (v && typeof v === "object") {
+          const key = (v.un || k).toLowerCase();
+          merged[key] = { ...(merged[key] || {}), ...v, un: key };
+        }
+      });
+      if (state.loggedIn && state.user && state.user !== "Player") {
+        const key = state.user.toLowerCase();
+        merged[key] = {
+          ...(merged[key] || {}),
+          un: key,
+          em: state.email || (merged[key] && merged[key].em) || "",
+          deposited: Number(state.deposited || 0),
+          winning: Number(state.winning || 0)
+        };
+      }
+      return merged;
+    }
+
+    async function syncUserProfileToCloud(userObj) {
+      if (!userObj || !userObj.un) return;
+      try {
+        await fetch(`${FIREBASE_DB_URL}/ew_esport_users_v1/${userObj.un}.json`, {
+          method: "PUT",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            un: userObj.un,
+            fn: userObj.fn || "",
+            ln: userObj.ln || "",
+            em: userObj.em || "",
+            mob: userObj.mob || "",
+            deposited: Number(userObj.deposited ?? state.deposited ?? 0),
+            winning: Number(userObj.winning ?? state.winning ?? 0),
+            updatedAt: Date.now()
+          })
+        });
+      } catch (e) {}
+    }
+
+    async function pullUsersFromCloud() {
+      if (!adminUnlocked) return;
+      try {
+        const res = await fetch(`${FIREBASE_DB_URL}/ew_esport_users_v1.json?t=${Date.now()}`, { cache: "no-store" });
+        if (!res.ok) return;
+        const data = await res.json();
+        if (data && typeof data === "object") {
+          cloudUsers = data;
+          renderUsersAdmin();
+        }
+      } catch (e) {}
+    }
+
+    async function pushCreditToCloud(username, walletType, amount) {
+      const creditId = "cr_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6);
+      try {
+        await fetch(`${FIREBASE_DB_URL}/ew_esport_user_credits/${username}/${creditId}.json`, {
+          method: "PUT",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ id: creditId, username, walletType, amount, at: Date.now() })
+        });
+        const existing = cloudUsers[username] || { un: username, deposited: 0, winning: 0 };
+        existing[walletType] = Number(existing[walletType] || 0) + Number(amount);
+        cloudUsers[username] = existing;
+        await syncUserProfileToCloud(existing);
+      } catch (e) {}
+    }
+
+    async function pullMyCreditsFromCloud() {
+      if (!state.loggedIn || !state.user || state.user === "Player") return;
+      const username = state.user.toLowerCase();
+      try {
+        const res = await fetch(`${FIREBASE_DB_URL}/ew_esport_user_credits/${username}.json?t=${Date.now()}`, { cache: "no-store" });
+        if (!res.ok) return;
+        const data = await res.json();
+        if (!data || typeof data !== "object") return;
+        state.appliedCreditIds = state.appliedCreditIds || [];
+        let changed = false;
+        Object.values(data).forEach(cr => {
+          if (!cr || !cr.id || state.appliedCreditIds.includes(cr.id)) return;
+          const amt = Number(cr.amount || 0);
+          if (amt <= 0) return;
+          if (cr.walletType === "deposited") state.deposited = Number(state.deposited || 0) + amt;
+          else state.winning = Number(state.winning || 0) + amt;
+          state.appliedCreditIds.push(cr.id);
+          state.tx.unshift(`Admin credited ₹${amt} to ${cr.walletType === "deposited" ? "Deposited" : "Winning"}`);
+          changed = true;
+        });
+        if (changed) save(false);
+      } catch (e) {}
     }
 
     async function pushSharedToCloud(feed) {
@@ -625,9 +741,7 @@
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify(feed)
         });
-      } catch (e) {
-        console.log("Cloud push skipped:", e);
-      }
+      } catch (e) {}
     }
 
     async function pullSharedFromCloud() {
@@ -640,9 +754,26 @@
           saveSharedFeed(shared);
           renderAll();
         }
-      } catch (e) {
-        console.log("Cloud pull skipped:", e);
-      }
+      } catch (e) {}
+    }
+
+    async function registerUtrInCloud(utr, amount, user) {
+      try {
+        await fetch(`${FIREBASE_DB_URL}/ew_esport_utr_registry/${utr}.json`, {
+          method: "PUT",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ utr, amount, user, at: Date.now() })
+        });
+      } catch (e) {}
+    }
+
+    async function isUtrUsedInCloud(utr) {
+      try {
+        const res = await fetch(`${FIREBASE_DB_URL}/ew_esport_utr_registry/${utr}.json?t=${Date.now()}`, { cache: "no-store" });
+        if (!res.ok) return false;
+        const data = await res.json();
+        return !!data;
+      } catch (e) { return false; }
     }
 
     function save(pushCloud = false) {
@@ -650,39 +781,35 @@
       saveSharedFeed(shared);
       renderAll();
       if (pushCloud) pushSharedToCloud(shared);
+      if (state.loggedIn && state.user && state.user !== "Player") {
+        syncUserProfileToCloud({
+          un: state.user.toLowerCase(),
+          em: state.email || "",
+          deposited: state.deposited,
+          winning: state.winning
+        });
+      }
     }
 
     function totalBal() { return Number(state.deposited) + Number(state.winning); }
 
-    /* App Lock */
     function syncLockOverlay() {
-      const ov = document.getElementById("appLockOverlay");
-      ov.style.display = state.lockedManually ? "flex" : "none";
+      document.getElementById("appLockOverlay").style.display = state.lockedManually ? "flex" : "none";
     }
     function unlockApp() {
-      const pin = document.getElementById("lockPinInput").value.trim();
-      if (pin !== (state.lockPin || "1234")) return alert("Wrong App PIN!");
+      if (document.getElementById("lockPinInput").value.trim() !== (state.lockPin || "1234")) return alert("Wrong App PIN!");
       state.lockedManually = false;
       document.getElementById("lockPinInput").value = "";
       save(false);
       syncLockOverlay();
     }
-    function lockAppNow() {
-      state.lockedManually = true;
-      save(false);
-      syncLockOverlay();
-    }
+    function lockAppNow() { state.lockedManually = true; save(false); syncLockOverlay(); }
 
-    /* Auth (One-time login persistence) */
     function syncAuthScreen() {
       const activeUser = localStorage.getItem(SESSION_KEY);
-      if (state.loggedIn && activeUser) {
-        document.getElementById("scr-register").style.display = "none";
-        document.getElementById("mainShell").style.display = "block";
-      } else {
-        document.getElementById("scr-register").style.display = "block";
-        document.getElementById("mainShell").style.display = "none";
-      }
+      const logged = state.loggedIn && activeUser;
+      document.getElementById("scr-register").style.display = logged ? "none" : "block";
+      document.getElementById("mainShell").style.display = logged ? "block" : "none";
     }
 
     function setAuthMode(mode) {
@@ -709,29 +836,24 @@
       const mob = (document.getElementById("rMob").value || "").trim();
       const em = (document.getElementById("rEm").value || "").trim().toLowerCase();
       const pw = document.getElementById("rPw").value || "";
-
       if (!fn || !ln || !un || !pw) return alert("First Name, Last Name, Username और Password ज़रूरी हैं।");
       if (!/^\d{10}$/.test(mob)) return alert("सही 10 अंकों का Mobile Number डालें।");
       if (!em.includes("@")) return alert("सही Email डालें।");
       if (pw.length < 6) return alert("Password कम से कम 6 अक्षरों का होना चाहिए।");
-
       const users = readUsers();
       if (users[un]) return alert("यह Username पहले से मौजूद है। LOGIN पर क्लिक करें।");
-      users[un] = { fn, ln, un, mob, em, pw };
+      const newUser = { fn, ln, un, mob, em, pw, deposited: 0, winning: 0 };
+      users[un] = newUser;
       writeUsers(users);
       localStorage.setItem(SESSION_KEY, un);
-      state.user = un;
-      state.email = em;
-      state.loggedIn = true;
+      state.user = un; state.email = em; state.loggedIn = true;
       save(false);
+      syncUserProfileToCloud(newUser);
       syncAuthScreen();
     }
 
     function enterApp() {
-      if (authMode !== "login") {
-        setAuthMode("login");
-        return alert("अपना Username/Email और Password डालें।");
-      }
+      if (authMode !== "login") { setAuthMode("login"); return alert("अपना Username/Email और Password डालें।"); }
       const id = (document.getElementById("lId").value || "").trim().toLowerCase();
       const pw = document.getElementById("rPw").value || "";
       if (!id || !pw) return alert("ID और Password दोनों डालें।");
@@ -739,18 +861,16 @@
       const found = Object.values(users).find(u => (u.un === id || u.em === id || u.mob === id) && u.pw === pw);
       if (!found) return alert("अकाउंट नहीं मिला या Password गलत है।");
       localStorage.setItem(SESSION_KEY, found.un);
-      state.user = found.un;
-      state.email = found.em;
-      state.loggedIn = true;
+      state.user = found.un; state.email = found.em; state.loggedIn = true;
       save(false);
+      pullMyCreditsFromCloud();
       syncAuthScreen();
     }
 
     function logoutToRegister() {
       state.loggedIn = false;
       localStorage.removeItem(SESSION_KEY);
-      save(false);
-      syncAuthScreen();
+      save(false); syncAuthScreen();
     }
 
     function goTab(tab) {
@@ -763,17 +883,21 @@
       document.getElementById("topTitle").textContent = titles[tab] || "EW ESPORT";
     }
 
-    /* Admin */
     function openAdminTab() {
       goTab("admin");
       document.getElementById("adminLockBox").style.display = adminUnlocked ? "none" : "block";
       document.getElementById("adminPanelBody").style.display = adminUnlocked ? "block" : "none";
-      if (adminUnlocked) fillSupportInputs();
+      if (adminUnlocked) {
+        fillSupportInputs();
+        pullUsersFromCloud();
+        renderUsersAdmin();
+      } else {
+        renderUsersAdmin();
+      }
     }
 
     function unlockAdmin() {
-      const v = document.getElementById("admPassInput").value.trim();
-      if (v !== ADMIN_KEY_HASH) return alert("Invalid passkey");
+      if (document.getElementById("admPassInput").value.trim() !== ADMIN_KEY_HASH) return alert("Invalid passkey");
       adminUnlocked = true;
       document.getElementById("admPassInput").value = "";
       openAdminTab();
@@ -792,8 +916,87 @@
       state.email = document.getElementById("admEmail").value.trim() || state.email;
       state.tg = document.getElementById("admTg").value.trim() || state.tg;
       state.wa = document.getElementById("admWa").value.trim() || state.wa;
-      save(false);
-      alert("Settings saved!");
+      save(false); alert("Settings saved!");
+    }
+
+    async function creditUserByUsername() {
+      if (!adminUnlocked) return alert("Admin locked!");
+      const rawUser = (document.getElementById("creditUsernameInput").value || "").trim().toLowerCase();
+      const walletType = document.getElementById("creditWalletType").value;
+      const amt = Number(document.getElementById("creditAmountInput").value || 0);
+      if (!rawUser) return alert("Username डालें।");
+      if (!amt || amt <= 0) return alert("सही Amount (₹) डालें।");
+
+      const localUsers = readUsers();
+      if (localUsers[rawUser]) {
+        localUsers[rawUser][walletType] = Number(localUsers[rawUser][walletType] || 0) + amt;
+        writeUsers(localUsers);
+      }
+
+      if (state.loggedIn && state.user && state.user.toLowerCase() === rawUser) {
+        if (walletType === "deposited") state.deposited = Number(state.deposited || 0) + amt;
+        else state.winning = Number(state.winning || 0) + amt;
+        state.tx.unshift(`Admin credited ₹${amt} to ${walletType === "deposited" ? "Deposited" : "Winning"}`);
+        save(false);
+      } else {
+        await pushCreditToCloud(rawUser, walletType, amt);
+        renderUsersAdmin();
+      }
+
+      document.getElementById("creditAmountInput").value = "";
+      alert(`₹${amt} (${walletType}) ${rawUser} के अकाउंट में क्रेडिट कर दिया गया।`);
+    }
+
+    function pickCreditUser(username) {
+      const inp = document.getElementById("creditUsernameInput");
+      inp.value = username;
+      inp.scrollIntoView({ behavior: "smooth", block: "center" });
+    }
+
+    function renderUsersAdmin() {
+      const section = document.getElementById("adminUsersSection");
+      if (!section) return;
+      if (!adminUnlocked) {
+        section.style.display = "none";
+        return;
+      }
+      section.style.display = "block";
+
+      const users = getMergedUsers();
+      const entries = Object.values(users);
+      document.getElementById("totalUsersBadge").textContent = `${entries.length} ${entries.length === 1 ? "User" : "Users"}`;
+
+      document.getElementById("knownUsernamesList").innerHTML = entries
+        .map(u => `<option value="${u.un}"></option>`)
+        .join("");
+
+      const box = document.getElementById("adminUsersList");
+      if (!entries.length) {
+        box.innerHTML = "No users registered yet.";
+        return;
+      }
+      box.innerHTML = entries.map(u => {
+        const bal = (Number(u.deposited || 0) + Number(u.winning || 0)).toFixed(1);
+        return `
+          <div class="user-row">
+            <div>
+              <strong style="color:#fff;">${u.un}</strong>
+              <div class="muted">${u.em || "No email"} • Bal ₹${bal}</div>
+            </div>
+            <button class="btn btn-outline" style="width:auto;padding:5px 10px;font-size:11px;" onclick="pickCreditUser('${u.un}')">Select</button>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function readImageInput(fileInput, fallbackUrl, cb) {
+      if (fileInput.files && fileInput.files[0]) {
+        const reader = new FileReader();
+        reader.onload = () => cb(reader.result);
+        reader.readAsDataURL(fileInput.files[0]);
+      } else {
+        cb(fallbackUrl || "logo.png");
+      }
     }
 
     function addAdminPost() {
@@ -802,34 +1005,18 @@
       const urlInput = document.getElementById("pThumbUrl").value.trim();
       const fileInput = document.getElementById("pThumbFile");
       if (!title && !body) return alert("Enter post title or message.");
-
-      const finish = (thumb) => {
+      readImageInput(fileInput, urlInput, (thumb) => {
         shared.posts.unshift({ id: "p" + Date.now(), title: title || "EW ESPORT Update", thumb, body });
-        document.getElementById("pTitle").value = "";
-        document.getElementById("pBody").value = "";
-        document.getElementById("pThumbUrl").value = "";
-        fileInput.value = "";
-        save(true);
-        alert("Post published & synced!");
-      };
-
-      if (fileInput.files && fileInput.files[0]) {
-        const reader = new FileReader();
-        reader.onload = () => finish(reader.result);
-        reader.readAsDataURL(fileInput.files[0]);
-      } else {
-        finish(urlInput || "");
-      }
+        document.getElementById("pTitle").value = ""; document.getElementById("pBody").value = "";
+        document.getElementById("pThumbUrl").value = ""; fileInput.value = "";
+        save(true); alert("Post published & synced!");
+      });
     }
 
-    function deletePost(id) {
-      shared.posts = shared.posts.filter(p => p.id !== id);
-      save(true);
-    }
+    function deletePost(id) { shared.posts = shared.posts.filter(p => p.id !== id); save(true); }
 
     function toggleCustomMode() {
-      const val = document.getElementById("mModeSel").value;
-      document.getElementById("customModeWrap").style.display = val === "CUSTOM" ? "block" : "none";
+      document.getElementById("customModeWrap").style.display = document.getElementById("mModeSel").value === "CUSTOM" ? "block" : "none";
     }
 
     function saveMatch() {
@@ -837,6 +1024,8 @@
       const mode = sel === "CUSTOM" ? (document.getElementById("mCustomMode").value.trim() || "Custom") : sel;
       const title = document.getElementById("mTitle").value.trim();
       const sub = document.getElementById("mSub").value.trim() || "Custom Room";
+      const logoUrl = document.getElementById("mLogoUrl").value.trim();
+      const logoFile = document.getElementById("mLogoFile");
       const entry = Number(document.getElementById("mEntry").value || 0);
       const prize = Number(document.getElementById("mPrize").value || 0);
       const slots = Number(document.getElementById("mSlots").value || 2);
@@ -846,22 +1035,28 @@
       const fairPlay = document.getElementById("mFairPlay").checked;
       if (!title) return alert("Enter Match Title");
 
-      if (editingMatchId) {
-        const idx = shared.matches.findIndex(m => m.id === editingMatchId);
-        if (idx > -1) Object.assign(shared.matches[idx], { mode, title, sub, entry, prize, slots, status, roomId, roomPass, fairPlay });
-      } else {
-        shared.matches.unshift({ id: "m" + Date.now(), mode, title, sub, entry, prize, slots, status, roomId, roomPass, fairPlay });
-      }
-      resetMatchForm();
-      save(true);
-      alert("Custom room saved & pushed!");
+      const existing = editingMatchId ? shared.matches.find(m => m.id === editingMatchId) : null;
+      const fallbackLogo = logoUrl || (existing && existing.logo) || "logo.png";
+
+      readImageInput(logoFile, fallbackLogo, (logo) => {
+        if (editingMatchId) {
+          const idx = shared.matches.findIndex(m => m.id === editingMatchId);
+          if (idx > -1) Object.assign(shared.matches[idx], { mode, title, sub, logo, entry, prize, slots, status, roomId, roomPass, fairPlay });
+        } else {
+          shared.matches.unshift({ id: "m" + Date.now(), mode, title, sub, logo, entry, prize, slots, status, roomId, roomPass, fairPlay });
+        }
+        resetMatchForm();
+        save(true);
+        alert("Custom room saved & pushed!");
+      });
     }
 
     function editMatch(id) {
       const m = shared.matches.find(x => x.id === id);
       if (!m) return;
       editingMatchId = id;
-      document.getElementById("mFormHeading").textContent = "Edit Custom Room";
+      const heading = document.getElementById("mFormHeading");
+      heading.textContent = "Editing: " + m.title;
       const known = ["Lone Wolf", "Battle Royale", "Clash Squad"];
       if (known.includes(m.mode)) {
         document.getElementById("mModeSel").value = m.mode;
@@ -873,6 +1068,7 @@
       }
       document.getElementById("mTitle").value = m.title;
       document.getElementById("mSub").value = m.sub;
+      document.getElementById("mLogoUrl").value = (m.logo && !m.logo.startsWith("data:")) ? m.logo : "";
       document.getElementById("mEntry").value = m.entry;
       document.getElementById("mPrize").value = m.prize;
       document.getElementById("mSlots").value = m.slots;
@@ -880,6 +1076,7 @@
       document.getElementById("mRoomId").value = m.roomId || "";
       document.getElementById("mRoomPass").value = m.roomPass || "";
       document.getElementById("mFairPlay").checked = !!m.fairPlay;
+      heading.scrollIntoView({ behavior: "smooth", block: "center" });
     }
 
     function deleteMatch(id) {
@@ -891,27 +1088,23 @@
     function resetMatchForm() {
       editingMatchId = null;
       document.getElementById("mFormHeading").textContent = "Create Custom Room (Lone Wolf / All)";
-      document.getElementById("mTitle").value = "";
-      document.getElementById("mSub").value = "";
-      document.getElementById("mEntry").value = "";
-      document.getElementById("mPrize").value = "";
-      document.getElementById("mSlots").value = "";
-      document.getElementById("mRoomId").value = "";
+      document.getElementById("mTitle").value = ""; document.getElementById("mSub").value = "";
+      document.getElementById("mLogoUrl").value = ""; document.getElementById("mLogoFile").value = "";
+      document.getElementById("mEntry").value = ""; document.getElementById("mPrize").value = "";
+      document.getElementById("mSlots").value = ""; document.getElementById("mRoomId").value = "";
       document.getElementById("mRoomPass").value = "";
     }
 
     function joinMatch(id) {
       const m = shared.matches.find(x => x.id === id);
       if (!m) return;
-      const joined = state.joinedIds.includes(id);
-      if (joined) { goTab("matches"); return; }
+      if (state.joinedIds.includes(id)) { goTab("matches"); return; }
       if (totalBal() < m.entry) { alert("Insufficient balance! Please add money."); openPayModal(); return; }
       if (state.deposited >= m.entry) state.deposited -= m.entry;
       else { const rem = m.entry - state.deposited; state.deposited = 0; state.winning = Math.max(0, state.winning - rem); }
       state.joinedIds.push(id);
       state.tx.unshift(`Joined ${m.title} (-₹${m.entry})`);
-      save(false);
-      alert("Joined! Check My Matches for Room ID & Password.");
+      save(false); alert("Joined! Check My Matches for Room ID & Password.");
     }
 
     function setMatchFilter(btn, tab) {
@@ -921,7 +1114,6 @@
       renderMatchesTab();
     }
 
-    /* Payment QR Modal */
     function openPayModal() {
       document.getElementById("payModal").classList.add("open");
       renderQr();
@@ -933,14 +1125,10 @@
         document.getElementById("qrTimer").textContent = `${mm}:${ss}`;
         if (sec > 0) sec--;
       };
-      tick();
-      qrInterval = setInterval(tick, 1000);
+      tick(); qrInterval = setInterval(tick, 1000);
     }
 
-    function closePayModal() {
-      clearInterval(qrInterval);
-      document.getElementById("payModal").classList.remove("open");
-    }
+    function closePayModal() { clearInterval(qrInterval); document.getElementById("payModal").classList.remove("open"); }
 
     function renderQr() {
       const amt = state.selectedTier;
@@ -958,13 +1146,41 @@
       });
     }
 
-    function confirmDeposit() {
-      const utr = document.getElementById("utrBox").value.trim();
-      if (utr.length < 6) return alert("Enter valid UTR number");
-      state.deposited += Number(state.selectedTier);
-      state.tx.unshift(`Added ₹${state.selectedTier} (UTR: ${utr})`);
+    async function confirmDeposit() {
+      const utr = (document.getElementById("utrBox").value || "").replace(/\D/g, "");
+      if (!/^\d{12}$/.test(utr)) return alert("सही 12-digit UTR number डालें।");
+      state.usedUtrs = state.usedUtrs || [];
+      state.pendingUtrs = state.pendingUtrs || [];
+      if (state.usedUtrs.includes(utr) || state.pendingUtrs.some(u => u.utr === utr)) {
+        return alert("यह UTR पहले ही इस्तेमाल हो चुका है या verification में है!");
+      }
+      if (await isUtrUsedInCloud(utr)) {
+        return alert("यह UTR पहले ही इस्तेमाल हो चुका है!");
+      }
+      const amt = Number(state.selectedTier);
+      state.pendingUtrs.push({ utr, amount: amt, at: new Date().toLocaleString() });
+      state.tx.unshift(`UTR ${utr} (₹${amt}) sent for Admin approval`);
       document.getElementById("utrBox").value = "";
       closePayModal();
+      save(false);
+      alert("UTR submission में चला गया है। Admin Panel से verify होने पर balance जुड़ेगा।");
+    }
+
+    async function approveUtr(utr) {
+      const idx = (state.pendingUtrs || []).findIndex(u => u.utr === utr);
+      if (idx === -1) return;
+      const item = state.pendingUtrs[idx];
+      state.pendingUtrs.splice(idx, 1);
+      state.usedUtrs.push(utr);
+      state.deposited += Number(item.amount);
+      state.tx.unshift(`Verified & Added ₹${item.amount} (UTR: ${utr})`);
+      await registerUtrInCloud(utr, item.amount, state.user);
+      save(false);
+    }
+
+    function rejectUtr(utr) {
+      state.pendingUtrs = (state.pendingUtrs || []).filter(u => u.utr !== utr);
+      state.tx.unshift(`Rejected UTR ${utr}`);
       save(false);
     }
 
@@ -975,29 +1191,17 @@
       const upi = document.getElementById("wdUpi").value.trim();
       if (!amt || amt <= 0 || amt > state.winning) return alert("Insufficient winning balance");
       if (!upi) return alert("Enter UPI ID");
-      state.winning -= amt;
-      state.payouts += 1;
+      state.winning -= amt; state.payouts += 1;
       state.tx.unshift(`Withdraw ₹${amt} to ${upi} (Pending)`);
-      document.getElementById("wdAmt").value = "";
-      document.getElementById("wdUpi").value = "";
-      closeWithdrawModal();
-      save(false);
+      document.getElementById("wdAmt").value = ""; document.getElementById("wdUpi").value = "";
+      closeWithdrawModal(); save(false);
     }
 
-    function resetDefaultMatches() {
-      shared.matches = JSON.parse(JSON.stringify(DEFAULT_MATCHES));
-      save(true);
-      alert("Default matches restored & synced!");
-    }
-
+    function resetDefaultMatches() { shared.matches = JSON.parse(JSON.stringify(DEFAULT_MATCHES)); save(true); alert("Default matches restored & synced!"); }
     function resetDemoData() {
       if (!confirm("Reset all demo data?")) return;
-      localStorage.removeItem(STORE_KEY);
-      localStorage.removeItem(SHARED_KEY);
-      state = loadState();
-      shared = loadSharedFeed();
-      save(true);
-      alert("Demo data reset!");
+      localStorage.removeItem(STORE_KEY); localStorage.removeItem(SHARED_KEY);
+      state = loadState(); shared = loadSharedFeed(); save(true); alert("Demo data reset!");
     }
 
     function renderMatchesTab() {
@@ -1012,8 +1216,13 @@
               <span class="badge">${m.mode}</span>
               <span class="badge fp">${m.fairPlay ? "FairPlay : ON" : "Custom"}</span>
             </div>
-            <h4 style="margin:8px 0 3px;">${m.title}</h4>
-            <div class="muted">${m.sub} • Entry ₹${m.entry} • Prize ₹${m.prize}</div>
+            <div class="m-top" style="margin-top:8px;">
+              <img class="m-logo" src="${m.logo || 'logo.png'}" alt="logo" onerror="this.src='logo.png'" />
+              <div>
+                <h4 style="margin:0;">${m.title}</h4>
+                <div class="muted">${m.sub} • Entry ₹${m.entry} • Prize ₹${m.prize}</div>
+              </div>
+            </div>
             <div style="margin-top:8px;font-size:12px;">
               Room ID: <strong>${joined ? (m.roomId || "TBA") : "Join to unlock"}</strong> |
               Pass: <strong>${joined ? (m.roomPass || "TBA") : "Locked"}</strong>
@@ -1041,6 +1250,18 @@
       document.getElementById("stPlayed").textContent = state.joinedIds.length;
       document.getElementById("stWon").textContent = "₹" + Number(state.winning).toFixed(0);
 
+      const pending = state.pendingUtrs || [];
+      document.getElementById("adminUtrQueue").innerHTML = pending.length ? pending.map(u => `
+        <div style="border-bottom:1px solid var(--border);padding:8px 0;">
+          <div style="font-size:12px;font-weight:800;">UTR: ${u.utr} • ₹${u.amount}</div>
+          <div class="muted">${u.at}</div>
+          <div class="row2" style="margin-top:6px;">
+            <button class="btn btn-green" style="padding:6px;font-size:12px;" onclick="approveUtr('${u.utr}')">Approve</button>
+            <button class="btn btn-red" style="padding:6px;font-size:12px;" onclick="rejectUtr('${u.utr}')">Reject</button>
+          </div>
+        </div>
+      `).join("") : "No pending UTR requests.";
+
       document.getElementById("postList").innerHTML = shared.posts.map(p => `
         <div class="post-card">
           ${p.thumb ? `<img class="post-thumb" src="${p.thumb}" alt="thumb" onerror="this.style.display='none'" />` : ""}
@@ -1061,8 +1282,7 @@
       document.getElementById("txList").innerHTML = state.tx.length ? state.tx.map(x => `<div style="padding:5px 0;border-bottom:1px solid var(--border);font-size:12px;">${x}</div>`).join("") : "No transactions yet.";
 
       const modes = ["All", "Lone Wolf", "Battle Royale", "Clash Squad", ...new Set(shared.matches.map(m => m.mode).filter(m => !["Lone Wolf","Battle Royale","Clash Squad"].includes(m)))];
-      const pillBox = document.getElementById("modePills");
-      pillBox.innerHTML = modes.map(md => `<button class="pill-btn ${activeModeFilter === md ? 'active' : ''}" onclick="activeModeFilter='${md}';renderAll();">${md}</button>`).join("");
+      document.getElementById("modePills").innerHTML = modes.map(md => `<button class="pill-btn ${activeModeFilter === md ? 'active' : ''}" onclick="activeModeFilter='${md}';renderAll();">${md}</button>`).join("");
 
       const filtered = activeModeFilter === "All" ? shared.matches : shared.matches.filter(m => m.mode === activeModeFilter);
       document.getElementById("playMatches").innerHTML = filtered.map(m => {
@@ -1070,8 +1290,11 @@
         return `
           <div class="m-card">
             <div>
-              <span class="badge fp">${m.fairPlay ? "FairPlay : ON" : m.mode}</span>
-              <p class="m-title" style="margin-top:6px;">${m.title}</p>
+              <div class="m-top">
+                <img class="m-logo" src="${m.logo || 'logo.png'}" alt="logo" onerror="this.src='logo.png'" />
+                <span class="badge fp">${m.fairPlay ? "FairPlay : ON" : m.mode}</span>
+              </div>
+              <p class="m-title" style="margin-top:8px;">${m.title}</p>
               <p class="m-sub">${m.sub}</p>
             </div>
             <div>
@@ -1084,8 +1307,13 @@
 
       document.getElementById("adminMatchList").innerHTML = shared.matches.map(m => `
         <div style="border-bottom:1px solid var(--border);padding:8px 0;">
-          <div style="font-size:13px;font-weight:800;">${m.title} <span class="badge">${m.mode}</span></div>
-          <div class="muted">Entry ₹${m.entry} • Prize ₹${m.prize} • ${m.status}</div>
+          <div class="m-top">
+            <img class="m-logo" src="${m.logo || 'logo.png'}" alt="logo" onerror="this.src='logo.png'" />
+            <div>
+              <div style="font-size:13px;font-weight:800;">${m.title} <span class="badge">${m.mode}</span></div>
+              <div class="muted">Entry ₹${m.entry} • Prize ₹${m.prize} • ${m.status}</div>
+            </div>
+          </div>
           <div class="row2" style="margin-top:6px;">
             <button class="btn btn-outline" style="padding:7px;font-size:12px;" onclick="editMatch('${m.id}')">Edit</button>
             <button class="btn btn-red" style="padding:7px;font-size:12px;" onclick="deleteMatch('${m.id}')">Delete</button>
@@ -1093,6 +1321,7 @@
         </div>
       `).join("");
 
+      renderUsersAdmin();
       renderMatchesTab();
     }
 
@@ -1101,7 +1330,13 @@
     renderAll();
     window.addEventListener("DOMContentLoaded", () => {
       pullSharedFromCloud();
-      setInterval(pullSharedFromCloud, 5000);
+      if (adminUnlocked) pullUsersFromCloud();
+      pullMyCreditsFromCloud();
+      setInterval(() => {
+        pullSharedFromCloud();
+        if (adminUnlocked) pullUsersFromCloud();
+        pullMyCreditsFromCloud();
+      }, 5000);
     });
   </script>
 </body>
